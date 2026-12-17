@@ -101,7 +101,7 @@ function guardPoints({ P, A, B, c }, arm, gap) {
 }
 
 /** Opacity pulse that peaks at loop fraction f and decays over `w`. */
-function flashAt(f, lo, hi, w = 0.06) {
+export function flashAt(f, lo, hi, w = 0.06) {
   const a = Math.max(0.001, f - 0.004);
   const b = Math.min(0.999, f + w);
   return { values: `${lo};${lo};${hi};${lo};${lo}`, keyTimes: `0;${r3(a)};${r3(f)};${r3(b)};1` };

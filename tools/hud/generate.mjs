@@ -12,6 +12,8 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { buildHero, buildHeroMobile } from './hero.mjs';
+import { buildTicker, buildDivider, buildRails, buildCollider, buildFooter } from './strips.mjs';
+import { buildStats, buildLangs, buildChips } from './cards.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const argValue = (name) => {
@@ -24,6 +26,14 @@ const only = argValue('--only');
 export const TARGETS = [
   { key: 'hero', file: 'hero-banner.svg', build: buildHero },
   { key: 'hero', file: 'hero-banner-mobile.svg', build: buildHeroMobile },
+  { key: 'ticker', file: 'ascii-ticker.svg', build: buildTicker },
+  { key: 'divider', file: 'divider-signal.svg', build: buildDivider },
+  { key: 'rails', build: buildRails },
+  { key: 'collider', file: 'particle-collider.svg', build: buildCollider },
+  { key: 'footer', file: 'footer-eof.svg', build: buildFooter },
+  { key: 'stats', file: 'github-stats.svg', build: buildStats },
+  { key: 'stats', file: 'top-languages.svg', build: buildLangs },
+  { key: 'chips', build: buildChips },
 ];
 
 mkdirSync(ASSETS, { recursive: true });
@@ -32,6 +42,7 @@ for (const t of TARGETS) {
   const out = t.build();
   const files = typeof out === 'string' ? { [t.file]: out } : out;
   for (const [file, svg] of Object.entries(files)) {
+    mkdirSync(dirname(join(ASSETS, file)), { recursive: true });
     writeFileSync(join(ASSETS, file), svg);
     console.log(`${file.padEnd(30)} ${(svg.length / 1024).toFixed(1)} KB`);
   }

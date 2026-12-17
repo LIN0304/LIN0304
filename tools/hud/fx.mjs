@@ -135,3 +135,30 @@ export const ledPing = (cx, cy, { r = 4, color = HUD.line, dur = 2.4 } = {}) =>
 /** Notched chip outline path (cut top-left + bottom-right). */
 export const chipPath = (x, y, w, h, c = 6) =>
   `M${r1(x + c)} ${r1(y)}H${r1(x + w)}V${r1(y + h - c)}L${r1(x + w - c)} ${r1(y + h)}H${r1(x)}V${r1(y + c)}Z`;
+
+/**
+ * Rolling 7-segment counter: every segment switches per frame like real LED
+ * hardware, then freezes on the final value. `frames` are the numbers shown,
+ * `times` their keyTimes (0..1) across `dur` seconds.
+ */
+export function seg7Counter(frames, times, { x, y, h, digits, gap = h * 0.2, dur = 1.2, begin = 0, on = HUD.hot, off = '#2a160a' }) {
+  const w = h * 0.56, t = h * 0.15, q = t / 2, hh = h / 2, g = 0.9;
+  const hseg = (sx, sy, len) => `${r1(sx + q)},${r1(sy)} ${r1(sx + len - q)},${r1(sy)} ${r1(sx + len)},${r1(sy + q)} ${r1(sx + len - q)},${r1(sy + t)} ${r1(sx + q)},${r1(sy + t)} ${r1(sx)},${r1(sy + q)}`;
+  const vseg = (sx, sy, len) => `${r1(sx)},${r1(sy + q)} ${r1(sx + q)},${r1(sy)} ${r1(sx + t)},${r1(sy + q)} ${r1(sx + t)},${r1(sy + len - q)} ${r1(sx + q)},${r1(sy + len)} ${r1(sx)},${r1(sy + len - q)}`;
+  const strs = frames.map((n) => String(n).padStart(digits, ' '));
+  const out = [];
+  for (let j = 0; j < digits; j++) {
+    const dx = x + j * (w + gap);
+    const geo = {
+      a: hseg(dx + g, y, w - 2 * g), g: hseg(dx + g, y + hh - q, w - 2 * g), d: hseg(dx + g, y + h - t, w - 2 * g),
+      f: vseg(dx, y + g, hh - g), b: vseg(dx + w - t, y + g, hh - g),
+      e: vseg(dx, y + hh + g * 0.2, hh - g), c: vseg(dx + w - t, y + hh + g * 0.2, hh - g),
+    };
+    for (const k of 'abcdefg') {
+      const vals = strs.map((s) => ((SEG[s[j]] ?? '').includes(k) ? on : off));
+      const anim = vals.every((v) => v === vals[0]) ? '' : `<animate attributeName="fill" values="${vals.join(';')}" keyTimes="${times.join(';')}" calcMode="discrete" dur="${dur}s" begin="${begin}s" fill="freeze"/>`;
+      out.push(`<polygon points="${geo[k]}" fill="${vals[0]}">${anim}</polygon>`);
+    }
+  }
+  return out.join('');
+}

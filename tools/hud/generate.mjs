@@ -14,6 +14,8 @@ import { fileURLToPath } from 'node:url';
 import { buildHero, buildHeroMobile } from './hero.mjs';
 import { buildTicker, buildDivider, buildRails, buildCollider, buildFooter } from './strips.mjs';
 import { buildStats, buildLangs, buildChips } from './cards.mjs';
+import { buildTerminal } from './terminal.mjs';
+import { buildLoop, buildLoopMobile } from './loop.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const argValue = (name) => {
@@ -34,6 +36,9 @@ export const TARGETS = [
   { key: 'stats', file: 'github-stats.svg', build: buildStats },
   { key: 'stats', file: 'top-languages.svg', build: buildLangs },
   { key: 'chips', build: buildChips },
+  { key: 'terminal', file: 'terminal-boot.svg', build: buildTerminal },
+  { key: 'loop', file: 'agent-loop.svg', build: buildLoop },
+  { key: 'loop', file: 'agent-loop-mobile.svg', build: buildLoopMobile },
 ];
 
 mkdirSync(ASSETS, { recursive: true });

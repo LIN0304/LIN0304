@@ -16,6 +16,7 @@ import { buildTicker, buildDivider, buildRails, buildCollider, buildFooter } fro
 import { buildStats, buildLangs, buildChips } from './cards.mjs';
 import { buildTerminal } from './terminal.mjs';
 import { buildLoop, buildLoopMobile } from './loop.mjs';
+import { buildUnibench } from './unibench.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const argValue = (name) => {
@@ -39,6 +40,7 @@ export const TARGETS = [
   { key: 'terminal', file: 'terminal-boot.svg', build: buildTerminal },
   { key: 'loop', file: 'agent-loop.svg', build: buildLoop },
   { key: 'loop', file: 'agent-loop-mobile.svg', build: buildLoopMobile },
+  { key: 'unibench', file: 'unibench-matrix.svg', build: buildUnibench },
 ];
 
 mkdirSync(ASSETS, { recursive: true });

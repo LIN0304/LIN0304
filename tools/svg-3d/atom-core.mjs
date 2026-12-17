@@ -15,7 +15,7 @@
 
 import {
   C, MONO, TAU, num, num2, esc, rng, mul3, apply3, rotX, rotY, rotZ, cross, dot,
-  norm, anim, animDiscrete, animTransform, chromeDefs, chromeFrame, chromeOverlay,
+  norm, anim, animDiscrete, animTransform, chromeDefs, chromeClip, chromeFrame, chromeOverlay,
   scanBand, twinkles, hudLabel, caret, axisGizmo, svgDoc, clamp,
 } from './lib.mjs';
 
@@ -288,12 +288,12 @@ ${chromeDefs(ID)}
 <radialGradient id="${ID}-sphere" cx="0.36" cy="0.32" r="0.72"><stop offset="0%" stop-color="#ffd9a8" stop-opacity="0.9"/><stop offset="45%" stop-color="#ff8a22" stop-opacity="0.55"/><stop offset="100%" stop-color="#7a2c05" stop-opacity="0.85"/></radialGradient>
 <radialGradient id="${ID}-pool" cx="0.5" cy="0.5" r="0.5"><stop offset="0%" stop-color="${C.line}" stop-opacity="0.3"/><stop offset="60%" stop-color="${C.line}" stop-opacity="0.08"/><stop offset="100%" stop-color="${C.line}" stop-opacity="0"/></radialGradient>
 <filter id="${ID}-eglow" x="-160%" y="-160%" width="420%" height="420%"><feGaussianBlur stdDeviation="4.5" result="b1"/><feGaussianBlur stdDeviation="1.6" result="b2"/><feMerge><feMergeNode in="b1"/><feMergeNode in="b2"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-<clipPath id="${ID}-clip"><rect x="10" y="8" width="960" height="424" rx="12"/></clipPath>
+${chromeClip(ID, { w: W, h: H })}
 <clipPath id="${ID}-type"><rect x="806" y="286" width="146" height="14"><animate attributeName="width" values="0;146" dur="1.2s" begin="0.6s" fill="freeze"/></rect></clipPath>
 ${electronDefs}
 ${nucleonDefs}
 </defs>
-${chromeFrame(ID, { w: W, h: H, title: "reactor-core --monitor atom-01 --depth-sort 3d --live · the loop's power plant" })}
+${chromeFrame(ID, { w: W, h: H, code: '08', title: "reactor-core --monitor atom-01 --depth-sort 3d --live · the loop's power plant" })}
 <g clip-path="url(#${ID}-clip)">
 ${twinkles(20260729, 16, { x: 24, y: 52, w: 932, h: 360 })}
 ${floorGrid()}

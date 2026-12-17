@@ -8,19 +8,32 @@
 <linearGradient id="tm-top" x1="0" x2="1" y1="0" y2="0">
 <stop offset="0" stop-color="#ff7a1a" stop-opacity="0"/><stop offset="0.5" stop-color="#ff7a1a" stop-opacity="0.8"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/>
 </linearGradient>
-<clipPath id="tm-clip"><rect x="10" y="8" width="960" height="504" rx="12"/></clipPath>
+<clipPath id="tm-clip"><path d="M26 8L964 8L970 14L970 496L954 512L16 512L10 506L10 24Z"/></clipPath>
+<linearGradient id="tm-hdr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27140a"/><stop offset="1" stop-color="#1b0e07"/></linearGradient>
+<linearGradient id="tm-rule" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#ff7a1a" stop-opacity="0"/><stop offset="0.5" stop-color="#ffb057" stop-opacity="0.9"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></linearGradient>
+<linearGradient id="tm-rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b85d1d"/><stop offset="0.45" stop-color="#673110"/><stop offset="1" stop-color="#4f260d"/></linearGradient>
+<linearGradient id="tm-lite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a1a" stop-opacity="0.07"/><stop offset="0.3" stop-color="#ff7a1a" stop-opacity="0"/></linearGradient>
+<radialGradient id="tm-vig" cx="0.5" cy="0.42" r="0.78"><stop offset="0.55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.34"/></radialGradient>
 </defs>
 
-<rect x="10" y="8" width="960" height="504" rx="12" fill="url(#tm-bg)" stroke="#673110" stroke-width="1.5"/>
-<rect x="10" y="8" width="960" height="36" rx="12" fill="#1b0e07"/>
-<rect x="10" y="32" width="960" height="12" fill="#1b0e07"/>
-<rect x="11" y="8" width="958" height="2" fill="url(#tm-top)"/>
-<circle cx="34" cy="26" r="5.5" fill="#ff5f56"/>
-<circle cx="54" cy="26" r="5.5" fill="#ffbd2e"/>
-<circle cx="74" cy="26" r="5.5" fill="#27c93f"/>
-<text x="490.0" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="11.5" font-weight="700" fill="#c89a72" text-anchor="middle">ray@LIN0304 : ~/agentic — loop.log</text>
+<path d="M26 8L964 8L970 14L970 496L954 512L16 512L10 506L10 24Z" fill="url(#tm-bg)"/>
+<path d="M26 8H964L970 14V44H10V24Z" fill="url(#tm-hdr)"/>
+<rect x="10" y="44" width="960" height="1" fill="#673110"/>
+<rect x="10" y="44" width="960" height="1" fill="url(#tm-rule)" opacity="0.85"/>
+<polygon points="34,21 39,26 34,31 29,26" fill="#ff6b5a" opacity="0.85"/>
+<polygon points="52,21 57,26 52,31 47,26" fill="#ffbd5a" opacity="0.85"/>
+<polygon points="70,21 75,26 70,31 65,26" fill="#62e6a8"><animate attributeName="opacity" values="1;0.55;1" dur="2.4s" repeatCount="indefinite"/></polygon>
+<path d="M98 18H141.4V30L137.4 34H94V22Z" fill="#ff7a1a" fill-opacity="0.12" stroke="#ff7a1a" stroke-opacity="0.75" stroke-width="1"/>
+<text x="117.7" y="29.4" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="9.5" font-weight="800" fill="#ffb057" text-anchor="middle" letter-spacing="1">SEC·00</text>
+
+
+
+
+
+
+<text x="490.0" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="11.5" font-weight="700" fill="#d7a679" text-anchor="middle">ray@LIN0304 : ~/agentic — loop.log</text>
 <text x="952" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="10" font-weight="700" fill="#cc6b2c" text-anchor="end">tty1 · 80×24</text>
-<line x1="10" y1="44" x2="970" y2="44" stroke="#673110" stroke-width="1"/>
+
 
 <g clip-path="url(#tm-clip)">
 <g opacity="0"><animate attributeName="opacity" values="0;1" begin="0.35000000000000003s" dur="0.18s" fill="freeze"/><text x="34" y="92" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="13.5" font-weight="800" fill="#ff8a22" xml:space="preserve">$</text></g><clipPath id="tc7"><rect x="50.2" y="78.5" width="0" height="20.2">
@@ -78,4 +91,18 @@
 <rect width="980" height="522" fill="url(#tm-scan)"/>
 </g>
 <rect x="10" y="8" width="960" height="504" rx="12" fill="none" stroke="#ff7a1a" stroke-opacity="0.35" stroke-width="1"/>
+<path d="M26 8L964 8L970 14L970 496L954 512L16 512L10 506L10 24Z" fill="url(#tm-lite)" pointer-events="none"/>
+<path d="M26 8L964 8L970 14L970 496L954 512L16 512L10 506L10 24Z" fill="url(#tm-vig)" pointer-events="none"/>
+<path d="M27.8 11L962.2 11L967 15.8L967 494.2L952.2 509L17.8 509L13 504.2L13 25.8Z" fill="none" stroke="#3b2111" stroke-width="1" opacity="0.7"/>
+<path d="M490 8L964 8L970 14L970 496L954 512L16 512L10 506L10 24L26 8L490 8" pathLength="1000" fill="none" stroke="url(#tm-rim)" stroke-width="1.5" stroke-dasharray="1000" stroke-dashoffset="1000"><animate attributeName="stroke-dashoffset" values="1000;0" dur="1.6s" begin="0s" fill="freeze"/></path>
+<g opacity="0"><animate attributeName="opacity" values="0;1" dur="0.8s" begin="1.2s" fill="freeze"/>
+<path d="M490 8L964 8L970 14L970 496L954 512L16 512L10 506L10 24L26 8L490 8" pathLength="1000" fill="none" stroke="#ff7a1a" stroke-width="2" stroke-linecap="round" stroke-opacity="0.22" stroke-dasharray="150 850"><animate attributeName="stroke-dashoffset" values="150;-850" dur="9.7s" begin="0s" repeatCount="indefinite"/></path>
+<path d="M490 8L964 8L970 14L970 496L954 512L16 512L10 506L10 24L26 8L490 8" pathLength="1000" fill="none" stroke="#ff8a22" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.5" stroke-dasharray="64 936"><animate attributeName="stroke-dashoffset" values="64;-936" dur="9.7s" begin="0s" repeatCount="indefinite"/></path>
+<path d="M490 8L964 8L970 14L970 496L954 512L16 512L10 506L10 24L26 8L490 8" pathLength="1000" fill="none" stroke="#ff8a22" stroke-width="8" stroke-linecap="round" stroke-opacity="0.16" stroke-dasharray="24 976"><animate attributeName="stroke-dashoffset" values="24;-976" dur="9.7s" begin="0s" repeatCount="indefinite"/></path>
+<path d="M490 8L964 8L970 14L970 496L954 512L16 512L10 506L10 24L26 8L490 8" pathLength="1000" fill="none" stroke="#fff1de" stroke-width="2.6" stroke-linecap="round" stroke-opacity="1" stroke-dasharray="13 987"><animate attributeName="stroke-dashoffset" values="13;-987" dur="9.7s" begin="0s" repeatCount="indefinite"/></path>
+</g>
+<polyline points="5.5,36 5.5,22.1 24.1,3.5 38,3.5" fill="none" stroke="#ff8a22" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" opacity="0.62"><animate attributeName="opacity" values="0.62;0.62;1;0.62;0.62" keyTimes="0;0.832;0.836;0.896;1" dur="9.7s" begin="0s" repeatCount="indefinite"/></polyline>
+<polyline points="955,3.5 965.9,3.5 974.5,12.1 974.5,23" fill="none" stroke="#ff7a1a" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" opacity="0.45"><animate attributeName="opacity" values="0.45;0.45;1;0.45;0.45" keyTimes="0;0.161;0.165;0.225;1" dur="9.7s" begin="0s" repeatCount="indefinite"/></polyline>
+<polyline points="974.5,484 974.5,497.9 955.9,516.5 942,516.5" fill="none" stroke="#ff8a22" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" opacity="0.62"><animate attributeName="opacity" values="0.62;0.62;1;0.62;0.62" keyTimes="0;0.332;0.336;0.396;1" dur="9.7s" begin="0s" repeatCount="indefinite"/></polyline>
+<polyline points="25,516.5 14.1,516.5 5.5,507.9 5.5,497" fill="none" stroke="#ff7a1a" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" opacity="0.45"><animate attributeName="opacity" values="0.45;0.45;1;0.45;0.45" keyTimes="0;0.661;0.665;0.725;1" dur="9.7s" begin="0s" repeatCount="indefinite"/></polyline>
 </svg>

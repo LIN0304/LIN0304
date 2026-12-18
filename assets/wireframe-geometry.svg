@@ -7,17 +7,24 @@
 <linearGradient id="wf-band" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a1a" stop-opacity="0"/><stop offset="0.5" stop-color="#ff7a1a" stop-opacity="0.06"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></linearGradient>
 <pattern id="wf-scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="2" fill="#000000" fill-opacity="0.07"/><rect y="2" width="4" height="2" fill="#ffffff" fill-opacity="0.012"/></pattern>
 <filter id="wf-glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<linearGradient id="wf-hdr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27140a"/><stop offset="1" stop-color="#1b0e07"/></linearGradient>
+<linearGradient id="wf-rule" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#ff7a1a" stop-opacity="0"/><stop offset="0.5" stop-color="#ffb057" stop-opacity="0.9"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></linearGradient>
+<linearGradient id="wf-rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b85d1d"/><stop offset="0.45" stop-color="#673110"/><stop offset="1" stop-color="#4f260d"/></linearGradient>
+<linearGradient id="wf-lite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a1a" stop-opacity="0.07"/><stop offset="0.3" stop-color="#ff7a1a" stop-opacity="0"/></linearGradient>
+<radialGradient id="wf-vig" cx="0.5" cy="0.42" r="0.78"><stop offset="0.55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.34"/></radialGradient>
 <radialGradient id="wf-pool" cx="0.5" cy="0.5" r="0.5"><stop offset="0%" stop-color="#ff7a1a" stop-opacity="0.34"/><stop offset="100%" stop-color="#ff7a1a" stop-opacity="0"/></radialGradient>
-<clipPath id="wf-clip"><rect x="10" y="8" width="960" height="356" rx="12"/></clipPath>
+<clipPath id="wf-clip"><path d="M26 8L964 8L970 14L970 348L954 364L16 364L10 358L10 24Z"/></clipPath>
 </defs>
-<rect x="10" y="8" width="960" height="356" rx="12" fill="url(#wf-bg)" stroke="#673110" stroke-width="1.5"/>
-<rect x="10" y="8" width="960" height="36" rx="12" fill="#1b0e07"/>
-<rect x="10" y="32" width="960" height="12" fill="#1b0e07"/>
-<rect x="11" y="8" width="958" height="2" fill="url(#wf-top)"/>
-<circle cx="34" cy="26" r="5.5" fill="#ff5f56"/>
-<circle cx="54" cy="26" r="5.5" fill="#ffbd2e"/>
-<circle cx="74" cy="26" r="5.5" fill="#27c93f"/>
-<text x="490" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="11.5" font-weight="700" fill="#c89a72" text-anchor="middle">geometry-bay --render 4d,solid,knot · pure-smil 3d — no js, no css</text>
+<path d="M26 8L964 8L970 14L970 348L954 364L16 364L10 358L10 24Z" fill="url(#wf-bg)"/>
+<path d="M26 8H964L970 14V44H10V24Z" fill="url(#wf-hdr)"/>
+<rect x="10" y="44" width="960" height="1" fill="#673110"/>
+<rect x="10" y="44" width="960" height="1" fill="url(#wf-rule)" opacity="0.85"/>
+<polygon points="34,21 39,26 34,31 29,26" fill="#ff6b5a" opacity="0.85"/>
+<polygon points="52,21 57,26 52,31 47,26" fill="#ffbd5a" opacity="0.85"/>
+<polygon points="70,21 75,26 70,31 65,26" fill="#62e6a8"><animate attributeName="opacity" values="1;0.55;1" dur="2.4s" repeatCount="indefinite"/></polygon>
+<path d="M98 18H141.4V30L137.4 34H94V22Z" fill="#ff7a1a" fill-opacity="0.12" stroke="#ff7a1a" stroke-opacity="0.75" stroke-width="1"/>
+<text x="117.7" y="29.4" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="9.5" font-weight="800" fill="#ffb057" text-anchor="middle" letter-spacing="1">SEC·09</text>
+<text x="490" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="11.5" font-weight="700" fill="#d7a679" text-anchor="middle">geometry-bay --render 4d,solid,knot · pure-smil 3d — no js, no css</text>
 <circle cx="946" cy="26" r="3" fill="#ff8a22"><animate attributeName="opacity" values="0.5;1;0.5" dur="2.4s" repeatCount="indefinite"/></circle>
 <circle cx="946" cy="26" r="4" fill="none" stroke="#ff8a22" stroke-width="1"><animate attributeName="r" values="4;10" dur="2.4s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values="0.7;0" dur="2.4s" repeatCount="indefinite"/></circle>
 <g clip-path="url(#wf-clip)">
@@ -72,5 +79,19 @@
 <text x="906" y="83.8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="8.5" fill="#ffd08a" text-anchor="middle" opacity="0.8">z<animate attributeName="x" values="906;911.3;916.2;920.3;923.5;925.9;927.5;928.4;928.7;928.4;927.5;925.9;923.5;920.3;916.2;911.3;906;900.4;894.9;889.9;885.5;882;879.5;877.9;877.4;877.9;879.5;882;885.5;889.9;894.9;900.4" dur="12s" repeatCount="indefinite"/><animate attributeName="y" values="83.8;81.5;79.4;77.5;75.9;74.6;73.7;73.2;73;73.2;73.7;74.6;75.9;77.5;79.4;81.5;83.8;86.1;88.4;90.5;92.4;93.9;95;95.7;95.9;95.7;95;93.9;92.4;90.5;88.4;86.1" dur="12s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.36;0.37;0.39;0.42;0.46;0.5;0.54;0.58;0.63;0.67;0.71;0.75;0.79;0.83;0.86;0.88;0.89;0.89;0.88;0.85;0.82;0.78;0.73;0.68;0.63;0.57;0.52;0.47;0.43;0.4;0.37;0.36" dur="12s" repeatCount="indefinite"/></text>
 <rect x="11" y="-64" width="958" height="64" fill="url(#wf-band)"><animate attributeName="y" values="-64;372" dur="9s" repeatCount="indefinite"/></rect>
 </g>
-<rect x="10" y="8" width="960" height="356" rx="12" fill="url(#wf-scan)" clip-path="url(#wf-clip)" pointer-events="none"/>
+<path d="M26 8L964 8L970 14L970 348L954 364L16 364L10 358L10 24Z" fill="url(#wf-scan)" pointer-events="none"/>
+<path d="M26 8L964 8L970 14L970 348L954 364L16 364L10 358L10 24Z" fill="url(#wf-lite)" pointer-events="none"/>
+<path d="M26 8L964 8L970 14L970 348L954 364L16 364L10 358L10 24Z" fill="url(#wf-vig)" pointer-events="none"/>
+<path d="M27.8 11L962.2 11L967 15.8L967 346.2L952.2 361L17.8 361L13 356.2L13 25.8Z" fill="none" stroke="#3b2111" stroke-width="1" opacity="0.7"/>
+<path d="M490 8L964 8L970 14L970 348L954 364L16 364L10 358L10 24L26 8L490 8" pathLength="1000" fill="none" stroke="url(#wf-rim)" stroke-width="1.5" stroke-dasharray="1000" stroke-dashoffset="1000"><animate attributeName="stroke-dashoffset" values="1000;0" dur="1.6s" begin="0s" fill="freeze"/></path>
+<g opacity="0"><animate attributeName="opacity" values="0;1" dur="0.8s" begin="1.2s" fill="freeze"/>
+<path d="M490 8L964 8L970 14L970 348L954 364L16 364L10 358L10 24L26 8L490 8" pathLength="1000" fill="none" stroke="#ff7a1a" stroke-width="2" stroke-linecap="round" stroke-opacity="0.22" stroke-dasharray="150 850"><animate attributeName="stroke-dashoffset" values="150;-850" dur="8.7s" begin="0s" repeatCount="indefinite"/></path>
+<path d="M490 8L964 8L970 14L970 348L954 364L16 364L10 358L10 24L26 8L490 8" pathLength="1000" fill="none" stroke="#ff8a22" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.5" stroke-dasharray="64 936"><animate attributeName="stroke-dashoffset" values="64;-936" dur="8.7s" begin="0s" repeatCount="indefinite"/></path>
+<path d="M490 8L964 8L970 14L970 348L954 364L16 364L10 358L10 24L26 8L490 8" pathLength="1000" fill="none" stroke="#ff8a22" stroke-width="8" stroke-linecap="round" stroke-opacity="0.16" stroke-dasharray="24 976"><animate attributeName="stroke-dashoffset" values="24;-976" dur="8.7s" begin="0s" repeatCount="indefinite"/></path>
+<path d="M490 8L964 8L970 14L970 348L954 364L16 364L10 358L10 24L26 8L490 8" pathLength="1000" fill="none" stroke="#fff1de" stroke-width="2.6" stroke-linecap="round" stroke-opacity="1" stroke-dasharray="13 987"><animate attributeName="stroke-dashoffset" values="13;-987" dur="8.7s" begin="0s" repeatCount="indefinite"/></path>
+</g>
+<polyline points="5.5,36 5.5,22.1 24.1,3.5 38,3.5" fill="none" stroke="#ff8a22" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" opacity="0.62"><animate attributeName="opacity" values="0.62;0.62;1;0.62;0.62" keyTimes="0;0.814;0.818;0.878;1" dur="8.7s" begin="0s" repeatCount="indefinite"/></polyline>
+<polyline points="955,3.5 965.9,3.5 974.5,12.1 974.5,23" fill="none" stroke="#ff7a1a" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" opacity="0.45"><animate attributeName="opacity" values="0.45;0.45;1;0.45;0.45" keyTimes="0;0.18;0.184;0.244;1" dur="8.7s" begin="0s" repeatCount="indefinite"/></polyline>
+<polyline points="974.5,336 974.5,349.9 955.9,368.5 942,368.5" fill="none" stroke="#ff8a22" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" opacity="0.62"><animate attributeName="opacity" values="0.62;0.62;1;0.62;0.62" keyTimes="0;0.314;0.318;0.378;1" dur="8.7s" begin="0s" repeatCount="indefinite"/></polyline>
+<polyline points="25,368.5 14.1,368.5 5.5,359.9 5.5,349" fill="none" stroke="#ff7a1a" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" opacity="0.45"><animate attributeName="opacity" values="0.45;0.45;1;0.45;0.45" keyTimes="0;0.68;0.684;0.744;1" dur="8.7s" begin="0s" repeatCount="indefinite"/></polyline>
 </svg>

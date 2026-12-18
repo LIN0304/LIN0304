@@ -13,7 +13,7 @@
 
 import {
   C, MONO, TAU, num, num2, esc, mul3, apply3, rotX, rotY, rotZ, cross, norm, dot,
-  anim, animDiscrete, chromeDefs, chromeFrame, chromeOverlay, scanBand, twinkles,
+  anim, animDiscrete, chromeDefs, chromeClip, chromeFrame, chromeOverlay, scanBand, twinkles,
   axisGizmo, svgDoc, clamp, lerp,
 } from './lib.mjs';
 
@@ -250,9 +250,9 @@ export function buildGeometryBay() {
   const body = `<defs>
 ${chromeDefs(ID, { glowStd: 2.2 })}
 <radialGradient id="${ID}-pool" cx="0.5" cy="0.5" r="0.5"><stop offset="0%" stop-color="${C.line}" stop-opacity="0.34"/><stop offset="100%" stop-color="${C.line}" stop-opacity="0"/></radialGradient>
-<clipPath id="${ID}-clip"><rect x="10" y="8" width="960" height="${H - 16}" rx="12"/></clipPath>
+${chromeClip(ID, { w: W, h: H })}
 </defs>
-${chromeFrame(ID, { w: W, h: H, title: 'geometry-bay --render 4d,solid,knot · pure-smil 3d — no js, no css' })}
+${chromeFrame(ID, { w: W, h: H, code: '09', title: 'geometry-bay --render 4d,solid,knot · pure-smil 3d — no js, no css' })}
 <g clip-path="url(#${ID}-clip)">
 ${twinkles(70430, 12, { x: 24, y: 52, w: 932, h: 290 })}
 <line x1="338" y1="52" x2="338" y2="330" stroke="${C.rule}" stroke-width="1" stroke-dasharray="2 5" opacity="0.6"/>

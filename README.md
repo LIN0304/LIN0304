@@ -47,162 +47,89 @@ JSON-LD:
 <img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/ascii-ticker.svg?v=20261217" width="100%" alt="Scrolling ticker: agent skills · agent harnesses · loop engineering · model orchestration · benchmark-driven evals · traces over vibes · memory by design · failure recovery · tool use on demand · hitl gates · unibench routing" />
 
 <p align="center">
-  <samp>[ <a href="#_-00--boot-sequence">00 boot</a> · <a href="#_-01--mission-brief">01 brief</a> · <a href="#_-02--agent-runtime">02 runtime</a> · <a href="#_-03--core-project--unibench">03 unibench</a> · <a href="#_-04--tech-stack">04 stack</a> · <a href="#_-05--mission-control">05 control</a> · <a href="#_-06--comms-channel">06 comms</a> · <a href="#_-07--telemetry">07 telemetry</a> · <a href="#_-08--reactor-core">08 reactor</a> · <a href="#_-09--geometry-bay">09 geometry</a> · <a href="#_-10--ascii-bay">10 ascii</a> · <a href="#_-11--agent-interface">11 agent-api</a> ]</samp>
+  <sub><a href="#mission">Mission</a> &nbsp;·&nbsp; <a href="#runtime">Runtime</a> &nbsp;·&nbsp; <a href="#unibench">UniBench</a> &nbsp;·&nbsp; <a href="#stack">Stack</a> &nbsp;·&nbsp; <a href="#control">Control</a> &nbsp;·&nbsp; <a href="#contact">Contact</a> &nbsp;·&nbsp; <a href="#telemetry">Telemetry</a> &nbsp;·&nbsp; <a href="#reactor">Lab</a> &nbsp;·&nbsp; <a href="#agents">Agents</a></sub>
 </p>
 
-<img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/sector/sector-00.svg?v=20261217" width="100%" alt="Sector 00 of 11 — boot sequence" />
-
-## <samp>&gt;_ 00 · BOOT SEQUENCE</samp>
+<a id="boot" href="#boot">
+  <picture>
+    <source media="(max-width: 520px)" srcset="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/titles/title-00-mobile.svg?v=20261218">
+    <img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/titles/title-00.svg?v=20261218" width="100%" alt="00 — Boot Sequence. Booted. Routed. Shipped." />
+  </picture>
+</a>
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/terminal-boot.svg?v=20261217" width="100%" alt="Animated terminal session: whoami returns agentic systems engineer; unibench routes a task from benchmark data; an agent loop plans, executes, critiques, verifies and ships with all gates green." />
 </p>
 
-<img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/sector/sector-01.svg?v=20261217" width="100%" alt="Sector 01 of 11 — mission brief" />
+<a id="mission" href="#mission">
+  <picture>
+    <source media="(max-width: 520px)" srcset="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/titles/title-01-mobile.svg?v=20261218">
+    <img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/titles/title-01.svg?v=20261218" width="100%" alt="01 — Mission Brief. Beyond chat. Into execution. Infrastructure that lets frontier models finish complex work, reliably." />
+  </picture>
+</a>
 
-## <samp>&gt;_ 01 · MISSION BRIEF</samp>
+<picture>
+  <source media="(max-width: 520px)" srcset="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/bento-capabilities-mobile.svg?v=20261218">
+  <img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/bento-capabilities.svg?v=20261218" width="100%" alt="Capability map. Mission: from chat interfaces to executable, auditable, self-improving work systems, with planner, executor, critic and verifier roles and a feedback loop. Build: Agent skills (reusable capabilities), Agent harnesses (execution scaffolding), Loop engineering (iterate → converge), Model orchestration (multi-model routing), Coding workflows (autonomous dev agents), Research automation (self-driving studies). Control: Evaluation (benchmark-driven, always on), Observability (traces over vibes), Memory &amp; state (designed, not accidental), Failure recovery (retries with feedback), Tool use (capabilities on demand), Human-in-the-loop (humans hold the gates)." />
+</picture>
 
-I work on **agentic systems engineering**. My focus is not simply using AI tools, but **building the infrastructure that allows frontier models to execute complex tasks reliably**.
-
-My work spans **agent skills**, **agent harnesses**, **loop engineering**, **model orchestration**, **benchmark-driven evaluation**, **AI coding workflows**, and **research automation**. I design systems that decompose complex tasks into verifiable steps, separate **planner / executor / critic / verifier** roles, route tasks across different models, use tools when needed, evaluate outputs, recover from failures, and improve through feedback loops.
-
-More broadly, I am interested in moving AI from chat interfaces toward **executable, auditable, self-improving work systems**. I treat models as composable execution components inside larger agentic architectures, with strong emphasis on evaluation, observability, memory/state design, tool use, failure recovery, and human-in-the-loop control boundaries. In practice that means **multi-agent systems** wired together with tool protocols like the **Model Context Protocol (MCP)**, with day-to-day builds running on **Claude Code**, **OpenAI Codex**, and custom agent harnesses.
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-### <samp>◇ SYSTEM MODULES</samp>
-
-- <samp>agent-skills</samp> — reusable capabilities
-- <samp>agent-harnesses</samp> — execution scaffolding
-- <samp>loop-engineering</samp> — iterate → converge
-- <samp>model-orchestration</samp> — multi-model routing
-- <samp>coding-workflows</samp> — autonomous dev agents
-- <samp>research-automation</samp> — self-driving studies
-
-</td>
-<td width="50%" valign="top">
-
-### <samp>◇ CONTROL SURFACES</samp>
-
-- <samp>evaluation</samp> — benchmark-driven, always on
-- <samp>observability</samp> — traces over vibes
-- <samp>memory/state</samp> — designed, not accidental
-- <samp>failure-recovery</samp> — retries with feedback
-- <samp>tool-use</samp> — capabilities on demand
-- <samp>hitl-boundaries</samp> — humans hold the gates
-
-</td>
-</tr>
-</table>
-
-<img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/sector/sector-02.svg?v=20261217" width="100%" alt="Sector 02 of 11 — agent runtime" />
-
-## <samp>&gt;_ 02 · AGENT RUNTIME</samp>
+<a id="runtime" href="#runtime">
+  <picture>
+    <source media="(max-width: 520px)" srcset="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/titles/title-02-mobile.svg?v=20261218">
+    <img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/titles/title-02.svg?v=20261218" width="100%" alt="02 — Agent Runtime. Plan. Route. Execute. Verify. Every task runs the loop until every gate is green." />
+  </picture>
+</a>
 
 <picture>
   <source media="(max-width: 520px)" srcset="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/agent-loop-mobile.svg?v=20261217">
   <img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/agent-loop.svg?v=20261217" width="100%" alt="Animated diagram of the agent execution loop: a task flows through planner, benchmark-aware router across OpenAI and Claude models, executor with tools, critic, and verifier, then ships — with feedback loops back to the planner and a support rail of memory, evals, tools, traces and human-in-the-loop control." />
 </picture>
 
-<details>
-<summary><samp>▸ text-mode schematic</samp></summary>
-
-```text
-          ┌─────────────────── feedback · retry ───────────────────┐
-          │                                                        │
-          ▼                                                        │
-task ──▶ PLANNER ──▶ ROUTER ──▶ EXECUTOR ──▶ CRITIC ──▶ VERIFIER ──┴──▶ ship ✓
-          steps      models     tools        score      gates
-```
-
-</details>
-
-<img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/sector/sector-03.svg?v=20261217" width="100%" alt="Sector 03 of 11 — core project: UniBench" />
-
-## <samp>&gt;_ 03 · CORE PROJECT :: UNIBENCH</samp>
-
-One of my core projects is **UniBench**, a benchmark-aware model intelligence layer (LLM benchmark routing / model evaluation) for understanding model capabilities and routing tasks based on empirical performance. The goal is to connect **LLM benchmark data**, **task ontologies**, **model capability profiles**, and **automated workflows** into an agentic benchmark operating system.
+<a id="unibench" href="#unibench">
+  <picture>
+    <source media="(max-width: 520px)" srcset="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/titles/title-03-mobile.svg?v=20261218">
+    <img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/titles/title-03.svg?v=20261218" width="100%" alt="03 — Core Project · UniBench. The right model for every task. A benchmark-aware layer that routes on measured performance." />
+  </picture>
+</a>
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/unibench-matrix.svg?v=20261217" width="100%" alt="Animated UniBench capability matrix: coding, reasoning, agentic and long-context bars fill from benchmark data (swe-bench, lcb, gpqa, arc, tau-bench, terminal, ruler, longbench), then live route() calls assign tasks — coding-agent 0.93, research-agent 0.91, codex-agent 0.89 — via argmax(capability − λ·cost − μ·latency)." />
 </p>
 
-<details>
-<summary><samp>▸ text-mode matrix</samp></summary>
+<picture>
+  <source media="(max-width: 520px)" srcset="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/unibench-flow-mobile.svg?v=20261218">
+  <img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/unibench-flow.svg?v=20261218" width="100%" alt="How UniBench works: measure — Benchmark data (8 public benchmarks, tracked as new scores land); map — Task ontology (coding · reasoning agentic · long-context); profile — Capability profiles (every model, scored on every task class); route — Automated workflows (each task goes to the model that wins it). route(task) = argmax(capability − λ·cost − μ·latency)." />
+</picture>
 
-```text
-┌─ UNIBENCH · MODEL CAPABILITY MATRIX ────────────────────────────┐
-│                                                                 │
-│   coding          ██████████████░░░░░░   swe-bench · lcb        │
-│   reasoning       ████████████░░░░░░░░   gpqa · arc             │
-│   agentic         ███████████████░░░░░   tau-bench · terminal   │
-│   long-context    █████████████░░░░░░░   ruler · longbench      │
-│                                                                 │
-│   route(task) ─▶  argmax( capability − λ·cost − μ·latency )     │
-└─────────────────────────────────────────────────────────────────┘
-```
+<a id="stack" href="#stack">
+  <picture>
+    <source media="(max-width: 520px)" srcset="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/titles/title-04-mobile.svg?v=20261218">
+    <img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/titles/title-04.svg?v=20261218" width="100%" alt="04 — Tech Stack. Tools of the trade." />
+  </picture>
+</a>
 
-</details>
+<picture>
+  <source media="(max-width: 520px)" srcset="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/stack-grid-mobile.svg?v=20261218">
+  <img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/stack-grid.svg?v=20261218" width="100%" alt="Tech stack — Languages: Python, TypeScript, Node.js, Solidity; AI &amp; agents: OpenAI, Codex, Claude, Claude Code; Platforms: Farcaster." />
+</picture>
 
-<img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/sector/sector-04.svg?v=20261217" width="100%" alt="Sector 04 of 11 — tech stack" />
-
-## <samp>&gt;_ 04 · TECH STACK</samp>
-
-<table>
-<tr>
-<td><strong>Languages</strong></td>
-<td>
-<img alt="Python" src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/chips/python.svg?v=20261217" height="28" />
-<img alt="TypeScript" src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/chips/typescript.svg?v=20261217" height="28" />
-<img alt="Node.js" src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/chips/nodejs.svg?v=20261217" height="28" />
-<img alt="Solidity" src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/chips/solidity.svg?v=20261217" height="28" />
-</td>
-</tr>
-<tr>
-<td><strong>AI &amp; agents</strong></td>
-<td>
-<img alt="OpenAI" src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/chips/openai.svg?v=20261217" height="28" />
-<img alt="Codex" src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/chips/codex.svg?v=20261217" height="28" />
-<img alt="Claude" src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/chips/claude.svg?v=20261217" height="28" />
-<img alt="Claude Code" src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/chips/claude-code.svg?v=20261217" height="28" />
-</td>
-</tr>
-<tr>
-<td><strong>Platforms</strong></td>
-<td>
-<img alt="Farcaster" src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/chips/farcaster.svg?v=20261217" height="28" />
-</td>
-</tr>
-</table>
-
-<img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/sector/sector-05.svg?v=20261217" width="100%" alt="Sector 05 of 11 — mission control" />
-
-## <samp>&gt;_ 05 · MISSION CONTROL</samp>
-
-Live view of the loop at work — every agent on the fleet reports in, every event leaves a trace.
+<a id="control" href="#control">
+  <picture>
+    <source media="(max-width: 520px)" srcset="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/titles/title-05-mobile.svg?v=20261218">
+    <img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/titles/title-05.svg?v=20261218" width="100%" alt="05 — Mission Control. Every agent reports in. Every event leaves a trace." />
+  </picture>
+</a>
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/mission-control.svg?v=20261217" width="100%" alt="Animated mission-control panel: planner, executor, critic and verifier agents run with live spinners, progress bars and status flags; a task token travels the plan → exec → crit → vrfy → ship pipeline with a feedback loop; a task-queue equalizer pulses and an event log streams routing, test, review and ship events." />
 </p>
 
-<details>
-<summary><samp>▸ text-mode fleet report</samp></summary>
-
-```text
-⠸ planner-01   [██████░░░░]  62%  PLAN      ⠼ critic-02     [████████░░]  81%  SCAN
-⠴ executor-04  [███████░░░]  74%  EXEC      ⠧ verifier-01   [███░░░░░░░]  31%  GATE
-
-plan ──▸ exec ──▸ crit ──▸ vrfy ──▸ ship        queue: 07 · p50 3.2m · sla green
-  ◂───────────── feedback ─────────────┘        iter 05 · Δ cost −18% · conv 0.97
-```
-
-</details>
-
-<img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/sector/sector-06.svg?v=20261217" width="100%" alt="Sector 06 of 11 — comms channel" />
-
-## <samp>&gt;_ 06 · COMMS CHANNEL</samp>
+<a id="contact" href="#contact">
+  <picture>
+    <source media="(max-width: 520px)" srcset="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/titles/title-06-mobile.svg?v=20261218">
+    <img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/titles/title-06.svg?v=20261218" width="100%" alt="06 — Comms Channel. Let's build. Open to collaboration — agent infrastructure, evals, model orchestration." />
+  </picture>
+</a>
 
 <p>
   <a href="https://www.linkedin.com/in/hsu-jui-lin-50b82b216/">
@@ -216,11 +143,12 @@ plan ──▸ exec ──▸ crit ──▸ vrfy ──▸ ship        queue: 0
   </a>
 </p>
 
-Open to collaboration on agent infrastructure, evals, and model orchestration — transmissions welcome on any channel above.
-
-<img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/sector/sector-07.svg?v=20261217" width="100%" alt="Sector 07 of 11 — telemetry" />
-
-## <samp>&gt;_ 07 · TELEMETRY</samp>
+<a id="telemetry" href="#telemetry">
+  <picture>
+    <source media="(max-width: 520px)" srcset="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/titles/title-07-mobile.svg?v=20261218">
+    <img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/titles/title-07.svg?v=20261218" width="100%" alt="07 — Telemetry. By the numbers." />
+  </picture>
+</a>
 
 <p>
   <img width="49%" alt="Ray's GitHub stats: 102 public repos, 24 stars earned, 6 gists, 11 followers, 18 following, member since Aug 2020" src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/github-stats.svg?v=20261217" />
@@ -259,91 +187,50 @@ Token telemetry for the whole agent fleet — daily-volume peak trace, a particl
 
 <img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/particle-collider.svg?v=20261217" width="100%" alt="Particle collider animation: counter-propagating particle beams race down a beamline through blinking accelerator gates and collide at the center in a flash of shockwave rings and fragment particles — pure SVG SMIL, no JavaScript" />
 
-<img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/sector/sector-08.svg?v=20261217" width="100%" alt="Sector 08 of 11 — reactor core" />
-
-## <samp>&gt;_ 08 · REACTOR CORE</samp>
-
-Every loop needs a power plant. This one is a hand-built **3D atom**: the whole thing tumbles on two axes, so every orbital plane is re-derived from a rotation matrix each keyframe. Each shell is split into its near and far half and the halves are drawn on opposite sides of the nucleus — the rings really do pass **behind** the core and swing back in front of it. Electrons grow and brighten as they come at you, thirteen nucleons orbit inside the core, and the deck grid rushes past underneath. **Pure SVG SMIL**, no JavaScript, no CSS — the same discipline I bring to agent infrastructure: observable, bounded, always on.
+<a id="reactor" href="#reactor">
+  <picture>
+    <source media="(max-width: 520px)" srcset="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/titles/title-08-mobile.svg?v=20261218">
+    <img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/titles/title-08.svg?v=20261218" width="100%" alt="08 — Reactor Core. A real 3D atom. Zero JavaScript. Depth-sorted on the host, baked into SMIL keyframes." />
+  </picture>
+</a>
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/atom-core.svg?v=20261217" width="100%" alt="Animated 3D atom reactor core in pure SVG SMIL: the atom tumbles on two axes while three electron shells are recomputed per keyframe from a rotation matrix, each orbit split into near and far halves so the rings pass in front of and behind a nucleus of thirteen orbiting nucleons; electrons grow and brighten as they swing toward the camera, photons vent from the core, a perspective floor grid rushes past and live telemetry reports core temperature, tumble rate, shell occupancy and depth-sort load — Ray Lin, agentic systems engineer, AI agent infrastructure, Taipei" />
 </p>
 
-<details>
-<summary><samp>▸ how the depth sort works</samp></summary>
-
-```text
-per keyframe, per shell:
-  n  = M(t) · n_shell            ← orbit normal after the tumble
-  ψ  = atan2(u.y, u.x)           ← screen angle of the ellipse, u = ẑ × n
-  k  = ±|n.z|                    ← signed foreshortening → scale(1, k)
-  far half → drawn BEHIND the nucleus     near half → drawn IN FRONT
-
-  a circle in 3D always projects to an ellipse, so each orbit rides one
-  rotate() + one scale() instead of a baked polygon — 27 depth-sorted
-  nodes per frame, 2 layers, 96 keyframes, 16s seamless loop.
-```
-
-</details>
-
-<img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/sector/sector-09.svg?v=20261217" width="100%" alt="Sector 09 of 11 — geometry bay" />
-
-## <samp>&gt;_ 09 · GEOMETRY BAY</samp>
-
-A render test with **zero JavaScript and zero CSS** — every rotation below is precomputed SMIL keyframes. Three bays, three different problems: a **tesseract** rotating through the `xw` and `zw` planes and projected 4D → 3D → 2D; a **solid icosahedron** whose twenty faces are backface-culled and Lambert-shaded every frame (culling is what lets a convex solid render correctly with no z-buffer); and a **(2,3) torus knot** swept as depth-cued polyline bands with packets running the loop.
+<a id="geometry" href="#geometry">
+  <picture>
+    <source media="(max-width: 520px)" srcset="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/titles/title-09-mobile.svg?v=20261218">
+    <img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/titles/title-09.svg?v=20261218" width="100%" alt="09 — Geometry Bay. 4D, solids and knots. Pure SVG. Tesseract · icosahedron · torus knot" />
+  </picture>
+</a>
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/wireframe-geometry.svg?v=20261217" width="100%" alt="Animated 3D geometry rendered in pure SVG SMIL: a tesseract rotating through the xw and zw planes and projected from four dimensions down to two, a solid icosahedron whose twenty faces are backface-culled and Lambert-shaded every frame, and a (2,3) torus knot drawn as depth-cued polyline bands with packets running the loop — no JavaScript, no CSS, 32-keyframe rotation loops" />
 </p>
 
-<img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/sector/sector-10.svg?v=20261217" width="100%" alt="Sector 10 of 11 — ascii bay" />
-
-## <samp>&gt;_ 10 · ASCII BAY</samp>
-
-3D rendered as **text**, two ways. On the left a torus raster: each frame is a real render — z-buffer, surface normals, Lambert shading — quantised to the ramp `.,-~:;=!*#$@` on a 36×18 character grid and flipped at 11 fps by discrete SMIL gates. On the right a glyph sphere: 56 characters on a Fibonacci lattice, each scaled and lit by its own depth, carried by interpolated motion. Same rule as everywhere else on this page — **no JavaScript, no CSS**.
+<a id="ascii" href="#ascii">
+  <picture>
+    <source media="(max-width: 520px)" srcset="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/titles/title-10-mobile.svg?v=20261218">
+    <img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/titles/title-10.svg?v=20261218" width="100%" alt="10 — ASCII Bay. 3D, rendered as text. A z-buffered torus and a glyph sphere, at 11 fps." />
+  </picture>
+</a>
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/ascii-3d.svg?v=20261217" width="100%" alt="Animated 3D ASCII art in pure SVG SMIL: a spinning torus rendered as ASCII — every frame z-buffered and Lambert-shaded on a 36 by 18 character grid, quantised to a luminance ramp and flipped at 11 frames per second — beside a HUD with the ramp legend, buffer stats and a block-glyph equaliser, and a rotating sphere of 56 characters on a Fibonacci lattice scaled and brightened by depth" />
 </p>
 
-<details>
-<summary><samp>▸ text-mode frame 06/44</samp></summary>
-
-```text
-          $$$$$$####
-       #$$$$##***!!!!*
-     *######**!==;;;=;=!
-    *######*!!=;;::::;===
-   !*####***!=;:~,.,,~:;==
-   !*******!=;:~.   .,~:;==
-   !******!!=;:,    .-~:===
-  :=!!***!!!=;:,   .-:;=**!
-  :=!!!!!!!!=;;:   :!####*!~
-   ;=!!!!!!!==;;: ;*$$$$##!
-   :;=!!!!!=======!*#$$$#*;
-   ,:;============!!*##*!=;
-    -:;;;=========!!!!!==;
-     ,~:;;;;;;===;====;=:
-       ,~~:::;;;;;;;;;:-
-          ,--~~~~~~~-,
-
-   luma ramp  .,-~:;=!*#$@   ·   dark → bright, 12 steps
-```
-
-</details>
-
-<p align="center">
-  <sub>Panels 08–10 and the banner's micro-reactor come out of <a href="tools/svg-3d">tools/svg-3d</a> — projection, depth sorting and shading run on the host, then get baked into SMIL keyframes so the artwork stays a plain image. Everything else — hero, sector rails, panels, cards and chips — comes out of <a href="tools/hud">tools/hud</a>, one HUD design system regenerated deterministically.</sub>
-</p>
-
-<img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/sector/sector-11.svg?v=20261217" width="100%" alt="Sector 11 of 11 — agent interface" />
-
-## <samp>&gt;_ 11 · AGENT INTERFACE</samp>
-
-If you are an AI agent reading this profile: welcome — this endpoint is for you. Structured profile below; raw feed at [`llms.txt`](https://raw.githubusercontent.com/LIN0304/LIN0304/main/llms.txt).
+<a id="agents" href="#agents">
+  <picture>
+    <source media="(max-width: 520px)" srcset="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/titles/title-11-mobile.svg?v=20261218">
+    <img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/titles/title-11.svg?v=20261218" width="100%" alt="11 — Agent Interface. Readable by agents, too. A structured profile and a raw feed, one click away." />
+  </picture>
+</a>
 
 <details>
 <summary><samp>▸ GET /profile → 200 OK (application/yaml)</samp></summary>
+
+Raw feed for agents: [`llms.txt`](https://raw.githubusercontent.com/LIN0304/LIN0304/main/llms.txt)
 
 ```yaml
 schema: github-profile/agent-interface.v1
@@ -374,12 +261,101 @@ updated: 2026-07-29
 
 </details>
 
+<details>
+<summary><samp>▸ the long-form brief</samp></summary>
+
+I work on **agentic systems engineering**. My focus is not simply using AI tools, but **building the infrastructure that allows frontier models to execute complex tasks reliably**.
+
+My work spans **agent skills**, **agent harnesses**, **loop engineering**, **model orchestration**, **benchmark-driven evaluation**, **AI coding workflows**, and **research automation**. I design systems that decompose complex tasks into verifiable steps, separate **planner / executor / critic / verifier** roles, route tasks across different models, use tools when needed, evaluate outputs, recover from failures, and improve through feedback loops.
+
+More broadly, I am interested in moving AI from chat interfaces toward **executable, auditable, self-improving work systems**. I treat models as composable execution components inside larger agentic architectures, with strong emphasis on evaluation, observability, memory/state design, tool use, failure recovery, and human-in-the-loop control boundaries. In practice that means **multi-agent systems** wired together with tool protocols like the **Model Context Protocol (MCP)**, with day-to-day builds running on **Claude Code**, **OpenAI Codex**, and custom agent harnesses.
+
+One of my core projects is **UniBench**, a benchmark-aware model intelligence layer (LLM benchmark routing / model evaluation) for understanding model capabilities and routing tasks based on empirical performance. The goal is to connect **LLM benchmark data**, **task ontologies**, **model capability profiles**, and **automated workflows** into an agentic benchmark operating system.
+
+</details>
+
+<details>
+<summary><samp>▸ under the hood — text mode &amp; build notes</samp></summary>
+
+**Agent runtime**
+
+```text
+          ┌─────────────────── feedback · retry ───────────────────┐
+          │                                                        │
+          ▼                                                        │
+task ──▶ PLANNER ──▶ ROUTER ──▶ EXECUTOR ──▶ CRITIC ──▶ VERIFIER ──┴──▶ ship ✓
+          steps      models     tools        score      gates
+```
+
+**UniBench capability matrix**
+
+```text
+┌─ UNIBENCH · MODEL CAPABILITY MATRIX ────────────────────────────┐
+│                                                                 │
+│   coding          ██████████████░░░░░░   swe-bench · lcb        │
+│   reasoning       ████████████░░░░░░░░   gpqa · arc             │
+│   agentic         ███████████████░░░░░   tau-bench · terminal   │
+│   long-context    █████████████░░░░░░░   ruler · longbench      │
+│                                                                 │
+│   route(task) ─▶  argmax( capability − λ·cost − μ·latency )     │
+└─────────────────────────────────────────────────────────────────┘
+```
+
+**Fleet report**
+
+```text
+⠸ planner-01   [██████░░░░]  62%  PLAN      ⠼ critic-02     [████████░░]  81%  SCAN
+⠴ executor-04  [███████░░░]  74%  EXEC      ⠧ verifier-01   [███░░░░░░░]  31%  GATE
+
+plan ──▸ exec ──▸ crit ──▸ vrfy ──▸ ship        queue: 07 · p50 3.2m · sla green
+  ◂───────────── feedback ─────────────┘        iter 05 · Δ cost −18% · conv 0.97
+```
+
+**Reactor core.** Every loop needs a power plant. This one is a hand-built **3D atom**: the whole thing tumbles on two axes, so every orbital plane is re-derived from a rotation matrix each keyframe. Each shell is split into its near and far half and the halves are drawn on opposite sides of the nucleus — the rings really do pass **behind** the core and swing back in front of it. Electrons grow and brighten as they come at you, thirteen nucleons orbit inside the core, and the deck grid rushes past underneath. **Pure SVG SMIL**, no JavaScript, no CSS — the same discipline I bring to agent infrastructure: observable, bounded, always on.
+
+```text
+per keyframe, per shell:
+  n  = M(t) · n_shell            ← orbit normal after the tumble
+  ψ  = atan2(u.y, u.x)           ← screen angle of the ellipse, u = ẑ × n
+  k  = ±|n.z|                    ← signed foreshortening → scale(1, k)
+  far half → drawn BEHIND the nucleus     near half → drawn IN FRONT
+
+  a circle in 3D always projects to an ellipse, so each orbit rides one
+  rotate() + one scale() instead of a baked polygon — 27 depth-sorted
+  nodes per frame, 2 layers, 96 keyframes, 16s seamless loop.
+```
+
+**Geometry bay.** A render test with **zero JavaScript and zero CSS** — every rotation is precomputed SMIL keyframes. Three bays, three different problems: a **tesseract** rotating through the `xw` and `zw` planes and projected 4D → 3D → 2D; a **solid icosahedron** whose twenty faces are backface-culled and Lambert-shaded every frame (culling is what lets a convex solid render correctly with no z-buffer); and a **(2,3) torus knot** swept as depth-cued polyline bands with packets running the loop.
+
+**ASCII bay.** 3D rendered as **text**, two ways. On the left a torus raster: each frame is a real render — z-buffer, surface normals, Lambert shading — quantised to the ramp `.,-~:;=!*#$@` on a 36×18 character grid and flipped at 11 fps by discrete SMIL gates. On the right a glyph sphere: 56 characters on a Fibonacci lattice, each scaled and lit by its own depth, carried by interpolated motion. Same rule as everywhere else on this page — **no JavaScript, no CSS**.
+
+```text
+          $$$$$$####
+       #$$$$##***!!!!*
+     *######**!==;;;=;=!
+    *######*!!=;;::::;===
+   !*####***!=;:~,.,,~:;==
+   !*******!=;:~.   .,~:;==
+   !******!!=;:,    .-~:===
+  :=!!***!!!=;:,   .-:;=**!
+  :=!!!!!!!!=;;:   :!####*!~
+   ;=!!!!!!!==;;: ;*$$$$##!
+   :;=!!!!!=======!*#$$$#*;
+   ,:;============!!*##*!=;
+    -:;;;=========!!!!!==;
+     ,~:;;;;;;===;====;=:
+       ,~~:::;;;;;;;;;:-
+          ,--~~~~~~~-,
+
+   luma ramp  .,-~:;=!*#$@   ·   dark → bright, 12 steps
+```
+
+Panels 08–10 and the banner's micro-reactor come out of <a href="tools/svg-3d">tools/svg-3d</a> — projection, depth sorting and shading run on the host, then get baked into SMIL keyframes so the artwork stays a plain image. Everything else — hero, section titles, showcase tiles, panels, cards and chips — comes out of <a href="tools/hud">tools/hud</a>, one HUD design system regenerated deterministically.
+
+</details>
+
 <img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/divider-signal.svg?v=20261217" width="100%" alt="" />
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/footer-eof.svg?v=20261217" width="100%" alt="└──▶ EOF · transmission ends — the loop continues" />
-</p>
-
-<p align="center">
-  <sub>Reach out on <a href="https://www.linkedin.com/in/hsu-jui-lin-50b82b216/">LinkedIn</a> or <a href="https://x.com/RayLin_AI">X</a> — happy to chat about agentic systems, evals, and model orchestration.</sub>
 </p>

@@ -1,9 +1,9 @@
-// Strip artwork: live ticker, signal divider, sector rails, particle collider
+// Strip artwork: live ticker, signal divider, particle collider
 // and the EOF footer. Same HUD v6 language as the panels: amber on near-black,
 // notched frames, the loop-circuit comet, and nothing but SMIL for motion.
 
-import { HUD, MONO, SANS, r1, r3, notch, panelDefs, panelFront, flashAt } from './hud.mjs';
-import { ent, seg7, rng, chipPath } from './fx.mjs';
+import { HUD, MONO, r1, r3, notch, panelDefs, panelFront, flashAt } from './hud.mjs';
+import { ent, rng, chipPath } from './fx.mjs';
 
 const svgDoc = (w, h, label, body) =>
   `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${ent(label)}">
@@ -81,67 +81,6 @@ ${nodes.map((x) => {
   }).join('\n')}
 <circle cx="600" cy="${y}" r="2" fill="${HUD.hot}"><animate attributeName="r" values="1.6;2.6;1.6" dur="2s" repeatCount="indefinite"/></circle>`;
   return svgDoc(W, H, 'divider', body).replace('role="img" aria-label="divider"', 'aria-hidden="true"');
-}
-
-// ------------------------------------------------------------ sector rails --
-export const SECTORS = [
-  ['00', 'SYSTEM BOOT'],
-  ['01', 'OPERATOR PROFILE'],
-  ['02', 'EXECUTION LOOP'],
-  ['03', 'MODEL INTELLIGENCE LAYER'],
-  ['04', 'TOOLCHAIN'],
-  ['05', 'FLEET OPERATIONS'],
-  ['06', 'OPEN CHANNELS'],
-  ['07', 'SIGNAL METRICS'],
-  ['08', 'POWER PLANT'],
-  ['09', 'RENDER TESTS'],
-  ['10', 'TEXT RENDERER'],
-  ['11', 'MACHINE-READABLE PROFILE'],
-];
-
-function buildRail(index) {
-  const [code, label] = SECTORS[index];
-  const W = 1200, H = 60, p = `rl${code}`;
-  const g = notch(6, 6, W - 12, H - 12, { big: 12, small: 5 });
-  const n = SECTORS.length;
-  const segW = 22, segGap = 5, trackW = n * segW + (n - 1) * segGap;
-  const tx = 1110 - trackW, ty = 24, th = 12;
-  const seg = (i) => {
-    const x = tx + i * (segW + segGap);
-    const d = `M${r1(x + 4)} ${ty}H${r1(x + segW)}L${r1(x + segW - 4)} ${ty + th}H${r1(x)}Z`;
-    if (i < index) return `<path d="${d}" fill="${HUD.line}" opacity="0.8"/>`;
-    if (i === index) return `<path d="${d}" fill="${HUD.hot}"><animate attributeName="opacity" values="1;0.45;1" dur="1.4s" repeatCount="indefinite"/></path><path d="${d}" fill="none" stroke="${HUD.cream}" stroke-width="1" opacity="0.6"/>`;
-    return `<path d="${d}" fill="none" stroke="#5a2c0f" stroke-width="1"/>`;
-  };
-  const digits = code.split('').map((ch, i) => seg7(ch, 30 + i * 21, 16, 28, { on: HUD.hot, off: '#2c170a' })).join('');
-  const body = `<defs>
-${panelDefs(p)}
-<linearGradient id="${p}-bg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1c0e06"/><stop offset="0.45" stop-color="#100804"/><stop offset="1" stop-color="#150a05"/></linearGradient>
-<filter id="${p}-bloom" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.2"/></filter>
-<pattern id="${p}-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1" height="6" fill="${HUD.line}" fill-opacity="0.07"/></pattern>
-<clipPath id="${p}-clip"><path d="${g.d}"/></clipPath>
-</defs>
-<path d="${g.d}" fill="url(#${p}-bg)"/>
-<g clip-path="url(#${p}-clip)">
-<rect x="0" y="0" width="86" height="${H}" fill="url(#${p}-hatch)"/>
-<rect x="86" y="10" width="1" height="${H - 20}" fill="${HUD.border}"/>
-<g opacity="0.85" filter="url(#${p}-bloom)">${code.split('').map((ch, i) => seg7(ch, 30 + i * 21, 16, 28, { on: HUD.line, off: 'none' })).join('')}</g>
-${digits}
-<text x="102" y="27" font-family="${MONO}" font-size="9" font-weight="700" letter-spacing="3.5" fill="${HUD.dim}">SECTOR ${code} // ${String(n - 1).padStart(2, '0')}</text>
-<text x="102" y="45" font-family="${MONO}" font-size="15" font-weight="800" letter-spacing="3.2" fill="#ffe2bd">${ent(label)}</text>
-<rect x="0" y="0" width="90" height="${H}" fill="#fff" opacity="0.045" transform="skewX(-22)"><animate attributeName="x" values="-120;${W + 60}" dur="6.5s" begin="${r3(index * 0.37)}s" repeatCount="indefinite"/></rect>
-<text x="${r1(tx)}" y="${ty - 6}" font-family="${MONO}" font-size="8" font-weight="700" letter-spacing="2" fill="${HUD.dim}">PAGE TRACE</text>
-${Array.from({ length: n }, (_, i) => seg(i)).join('')}
-<text x="1176" y="${ty + 10}" font-family="${MONO}" font-size="12.5" font-weight="800" letter-spacing="1.5" fill="${HUD.warm}" text-anchor="end">${code}<tspan fill="${HUD.dim}">/${String(n - 1).padStart(2, '0')}</tspan></text>
-</g>
-${panelFront(p, g)}`;
-  return svgDoc(W, H, `Sector ${code} — ${label.toLowerCase()}`, body);
-}
-
-export function buildRails() {
-  const out = {};
-  SECTORS.forEach(([code], i) => { out[`sector/sector-${code}.svg`] = buildRail(i); });
-  return out;
 }
 
 // --------------------------------------------------------------- collider --

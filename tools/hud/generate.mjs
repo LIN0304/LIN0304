@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // HUD v6 asset generator for the profile README.
 //
-// Rebuilds the hand-designed artwork (hero, rails, strips, cards, panels)
-// from the shared design system in this folder. Deterministic: re-running it
+// Rebuilds the hand-designed artwork (hero, section titles, showcase tiles,
+// strips, cards, panels) from the shared design system in this folder. Deterministic: re-running it
 // on unchanged sources reproduces the committed files byte for byte.
 //
 // Usage: node tools/hud/generate.mjs [--assets <dir>] [--only <key>]
@@ -12,7 +12,9 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { buildHero, buildHeroMobile } from './hero.mjs';
-import { buildTicker, buildDivider, buildRails, buildCollider, buildFooter } from './strips.mjs';
+import { buildTicker, buildDivider, buildCollider, buildFooter } from './strips.mjs';
+import { buildTitles } from './deck.mjs';
+import { buildBento, buildBentoMobile, buildStack, buildStackMobile, buildFlow, buildFlowMobile } from './showcase.mjs';
 import { buildStats, buildLangs, buildChips } from './cards.mjs';
 import { buildTerminal } from './terminal.mjs';
 import { buildLoop, buildLoopMobile } from './loop.mjs';
@@ -31,7 +33,13 @@ export const TARGETS = [
   { key: 'hero', file: 'hero-banner-mobile.svg', build: buildHeroMobile },
   { key: 'ticker', file: 'ascii-ticker.svg', build: buildTicker },
   { key: 'divider', file: 'divider-signal.svg', build: buildDivider },
-  { key: 'rails', build: buildRails },
+  { key: 'titles', build: buildTitles },
+  { key: 'bento', file: 'bento-capabilities.svg', build: buildBento },
+  { key: 'bento', file: 'bento-capabilities-mobile.svg', build: buildBentoMobile },
+  { key: 'stack', file: 'stack-grid.svg', build: buildStack },
+  { key: 'stack', file: 'stack-grid-mobile.svg', build: buildStackMobile },
+  { key: 'flow', file: 'unibench-flow.svg', build: buildFlow },
+  { key: 'flow', file: 'unibench-flow-mobile.svg', build: buildFlowMobile },
   { key: 'collider', file: 'particle-collider.svg', build: buildCollider },
   { key: 'footer', file: 'footer-eof.svg', build: buildFooter },
   { key: 'stats', file: 'github-stats.svg', build: buildStats },

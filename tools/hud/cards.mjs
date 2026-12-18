@@ -132,19 +132,10 @@ ${panelFront(p, g)}`;
 
 // ------------------------------------------------------------------ chips --
 const CHIPS = [
-  // key, icon, brand, label            (header + tech stack, 28 px)
+  // key, icon, brand, label            (header row, 28 px)
   ['linkedin', 'linkedin', '#0A66C2', 'LinkedIn · Hsu-Jui Lin'],
   ['x', 'x', '#000000', 'X · @RayLin_AI'],
   ['github', 'github', '#181717', 'GitHub · LIN0304'],
-  ['python', 'python', '#3776AB', 'Python'],
-  ['typescript', 'typescript', '#3178C6', 'TypeScript'],
-  ['nodejs', 'nodejs', '#339933', 'Node.js'],
-  ['solidity', 'solidity', '#363636', 'Solidity'],
-  ['openai', 'openai', '#412991', 'OpenAI'],
-  ['codex', 'codex', '#000000', 'Codex'],
-  ['claude', 'anthropic', '#D97757', 'Claude'],
-  ['claude-code', 'claude-code', '#D97757', 'Claude Code'],
-  ['farcaster', 'farcaster', '#855DCD', 'Farcaster'],
 ];
 const XL = [
   ['linkedin', 'linkedin', '#0A66C2', 'LINKEDIN', 'hsu-jui-lin'],

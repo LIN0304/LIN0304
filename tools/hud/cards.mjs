@@ -1,12 +1,17 @@
 // Telemetry cards (GitHub stats + top languages) and the HUD link/tech chips
 // that replace the generic shields.io badges.
 //
+// Apple / Palantir pass: the cards keep the HUD frame and window pips but drop
+// every eyebrow, title and caption the picture already says. One card is three
+// big LED counters beside a star ring; the other is six bars beside a donut.
+//
 // Card numbers are the profile's existing snapshot values — they are shown,
 // not invented. Update SNAPSHOT / LANGS below to refresh them.
 
-import { HUD, MONO, SANS, r1, r3, notch, panelDefs, panelFront } from './hud.mjs';
+import { HUD, MONO, r1, r3, notch, panelDefs, panelFront } from './hud.mjs';
 import { ent, seg7Counter, chipPath } from './fx.mjs';
 import { ICONS } from './icons.mjs';
+import { glyph } from './showcase.mjs';
 
 const doc = (w, h, label, body) =>
   `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${ent(label)}">
@@ -22,86 +27,91 @@ export const LANGS = [
   ['Python', 36.2, '#3572A5'], ['JavaScript', 18.8, '#f1e05a'], ['HTML', 18.8, '#e34c26'],
   ['TypeScript', 13.0, '#3178c6'], ['Solidity', 2.9, '#AA6746'], ['Other', 10.3, '#7a5c40'],
 ];
-const TYPED_REPOS = 69;
 
 /** Count-up frames 0 → n in `steps`, eased, for the LED counters. */
 const ramp = (n, steps = 8) => Array.from({ length: steps + 1 }, (_, i) => Math.round(n * (1 - Math.pow(1 - i / steps, 2.2))));
 const rampTimes = (steps = 8) => Array.from({ length: steps + 1 }, (_, i) => r3(i / steps));
 
-function cardShell(p, w, h, header, right) {
+/** Card body: notched frame, grid, key light and a window strip with status pips. */
+function cardShell(p, w, h) {
   const g = notch(5, 5, w - 10, h - 10, { big: 14, small: 5 });
   const defs = `${panelDefs(p)}
 <linearGradient id="${p}-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#170c06"/><stop offset="0.6" stop-color="#0d0704"/><stop offset="1" stop-color="#1a0c05"/></linearGradient>
-<radialGradient id="${p}-glow" cx="0.82" cy="0.5" r="0.55"><stop offset="0" stop-color="${HUD.line}" stop-opacity="0.2"/><stop offset="1" stop-color="${HUD.line}" stop-opacity="0"/></radialGradient>
+<radialGradient id="${p}-glow" cx="0.82" cy="0.55" r="0.55"><stop offset="0" stop-color="${HUD.line}" stop-opacity="0.2"/><stop offset="1" stop-color="${HUD.line}" stop-opacity="0"/></radialGradient>
 <pattern id="${p}-grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="${HUD.line}" stroke-opacity="0.05"/></pattern>
 <clipPath id="${p}-clip"><path d="${g.d}"/></clipPath>`;
+  const pips = [HUD.err, HUD.warn, HUD.ok].map((fill, i) => {
+    const px = 24 + i * 15, cy = 18;
+    const pts = `${px},${cy - 4} ${px + 4},${cy} ${px},${cy + 4} ${px - 4},${cy}`;
+    return i === 2
+      ? `<polygon points="${pts}" fill="${fill}"><animate attributeName="opacity" values="1;0.55;1" dur="2.4s" repeatCount="indefinite"/></polygon>`
+      : `<polygon points="${pts}" fill="${fill}" opacity="0.85"/>`;
+  }).join('');
   const back = `<path d="${g.d}" fill="url(#${p}-bg)"/>
 <g clip-path="url(#${p}-clip)"><rect width="${w}" height="${h}" fill="url(#${p}-grid)"/><rect width="${w}" height="${h}" fill="url(#${p}-glow)"/>
 <rect x="0" y="0" width="${w}" height="30" fill="#1d0f07"/><rect x="0" y="30" width="${w}" height="1" fill="url(#${p}-rule)"/></g>
-<rect x="20" y="13" width="6" height="3" fill="${HUD.line}"/>
-<text x="32" y="20" font-family="${MONO}" font-size="9.5" font-weight="800" letter-spacing="2.4" fill="${HUD.warm}">${ent(header)}</text>
-${right}`;
+${pips}`;
   return { g, defs, back };
 }
+
+/** Five-point star centred on (cx, cy). */
+const star = (cx, cy, ro, ri) => Array.from({ length: 10 }, (_, i) => {
+  const a = -Math.PI / 2 + (i * Math.PI) / 5, r = i % 2 ? ri : ro;
+  return `${r1(cx + Math.cos(a) * r)},${r1(cy + Math.sin(a) * r)}`;
+}).join(' ');
 
 // ------------------------------------------------------------- stats card --
 export function buildStats() {
   const W = 495, H = 195, p = 'gs';
   const S = SNAPSHOT;
-  const right = `<circle cx="196" cy="17" r="3" fill="${HUD.ok}"><animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/></circle><text x="204" y="20" font-family="${MONO}" font-size="9" font-weight="800" letter-spacing="2" fill="${HUD.ok}">SYNCED</text>`;
-  const { g, defs, back } = cardShell(p, W, H, 'RAY LIN // GITHUB', right);
-  const cell = (x, y, label, n, digits, begin) =>
-    `<text x="${x}" y="${y}" font-family="${MONO}" font-size="8.5" font-weight="700" letter-spacing="1.6" fill="${HUD.label}">&gt; ${label}</text>
-${seg7Counter(ramp(n), rampTimes(), { x, y: y + 7, h: 22, digits, dur: 1.3, begin })}`;
-  const cx = 412, cy = 104, R = 54;
+  const { g, defs, back } = cardShell(p, W, H);
+  const dh = 40, gap = 8, y = 76;
+  const metric = (x, n, digits, label, begin) =>
+    `${seg7Counter(ramp(n), rampTimes(), { x, y, h: dh, digits, gap, dur: 1.3, begin })}
+<text x="${x}" y="${y + dh + 22}" font-family="${MONO}" font-size="12" font-weight="700" letter-spacing="0.4" fill="${HUD.label}">${label}</text>`;
+  const cx = 412, cy = 110, R = 54;
   const segs = [];
   for (let i = 0; i < 40; i++) {
     const a0 = (i / 40) * Math.PI * 2 - Math.PI / 2 + 0.02, a1 = ((i + 1) / 40) * Math.PI * 2 - Math.PI / 2 - 0.035;
     const p1 = (r, a) => `${r1(cx + Math.cos(a) * r)} ${r1(cy + Math.sin(a) * r)}`;
     segs.push(`<path d="M${p1(R, a0)}A${R} ${R} 0 0 1 ${p1(R, a1)}L${p1(R - 7, a1)}A${R - 7} ${R - 7} 0 0 0 ${p1(R - 7, a0)}Z" fill="${HUD.line}" opacity="0.15"><animate attributeName="opacity" values="0.15;0.95;0.15" dur="2.4s" begin="${r3(1.4 + (i / 40) * 2.4)}s" repeatCount="indefinite"/></path>`);
   }
+  const sh = 24, sw = 2 * sh * 0.56 + 5;
   const body = `<defs>${defs}</defs>
 ${back}
-<text x="22" y="62" font-family="${SANS}" font-size="21" font-weight="800" fill="#fff2df">Profile snapshot</text>
-${cell(22, 88, 'PUBLIC REPOS', S.repos, 3, 0.3)}
-${cell(150, 88, 'FOLLOWERS', S.followers, 2, 0.45)}
-${cell(22, 136, 'PUBLIC GISTS', S.gists, 1, 0.6)}
-${cell(150, 136, 'FOLLOWING', S.following, 2, 0.75)}
-<text x="250" y="88" font-family="${MONO}" font-size="8.5" font-weight="700" letter-spacing="1.6" fill="${HUD.label}">&gt; MEMBER SINCE</text>
-<text x="250" y="112" font-family="${SANS}" font-size="18" font-weight="800" fill="#fff2df">${S.since}</text>
-<text x="250" y="136" font-family="${MONO}" font-size="8.5" font-weight="700" letter-spacing="1.6" fill="${HUD.label}">&gt; HANDLE</text>
-<text x="250" y="158" font-family="${MONO}" font-size="12" font-weight="800" fill="${HUD.glow}">${S.handle}</text>
+${metric(28, S.repos, 3, 'repos', 0.3)}
+${metric(144, S.followers, 2, 'followers', 0.45)}
+${metric(242, S.following, 2, 'following', 0.6)}
 <circle cx="${cx}" cy="${cy}" r="${R + 12}" fill="none" stroke="${HUD.border}" stroke-dasharray="2 5"><animateTransform attributeName="transform" type="rotate" from="0 ${cx} ${cy}" to="360 ${cx} ${cy}" dur="30s" repeatCount="indefinite"/></circle>
 ${segs.join('')}
 <circle cx="${cx}" cy="${cy}" r="${R - 14}" fill="#0c0603" stroke="${HUD.line}" stroke-opacity="0.6"/>
-<text x="${cx}" y="${cy - 14}" font-family="${MONO}" font-size="8.5" font-weight="800" letter-spacing="2.4" fill="${HUD.warm}" text-anchor="middle">STARS</text>
-${seg7Counter(ramp(S.stars), rampTimes(), { x: cx - 17, y: cy - 6, h: 24, digits: 2, gap: 5, dur: 1.3, begin: 0.9 })}
+<polygon points="${star(cx, cy - 15, 9.5, 4)}" fill="${HUD.warm}"><animate attributeName="opacity" values="1;0.55;1" dur="2.4s" repeatCount="indefinite"/></polygon>
+${seg7Counter(ramp(S.stars), rampTimes(), { x: cx - sw / 2, y: cy - 1, h: sh, digits: 2, gap: 5, dur: 1.3, begin: 0.9 })}
 ${panelFront(p, g)}`;
-  return doc(W, H, `Ray's GitHub stats: ${S.repos} public repos, ${S.stars} stars earned, ${S.gists} gists, ${S.followers} followers, ${S.following} following, member since ${S.since}`, body);
+  return doc(W, H, `GitHub stats: ${S.repos} public repos, ${S.followers} followers, ${S.following} following, ${S.stars} stars`, body);
 }
 
 // --------------------------------------------------------- languages card --
 export function buildLangs() {
   const W = 495, H = 195, p = 'tl';
-  const right = `<text x="473" y="20" font-family="${MONO}" font-size="9.5" font-weight="800" letter-spacing="2" fill="${HUD.label}" text-anchor="end">${TYPED_REPOS} TYPED REPOS</text>`;
-  const { g, defs, back } = cardShell(p, W, H, 'MOST USED // BY REPO COUNT', right);
+  const { g, defs, back } = cardShell(p, W, H);
   const max = Math.max(...LANGS.map((l) => l[1]));
   // Percentage readout that counts up in three discrete steps, then holds.
   const readout = (y, begin, steps) =>
-    `<g font-family="${MONO}" font-size="11" font-weight="800" fill="${HUD.warm}" text-anchor="end">${steps
+    `<g font-family="${MONO}" font-size="12" font-weight="800" fill="${HUD.warm}" text-anchor="end">${steps
       .map((v, k) => {
         const vis = ['1;0;0', '0;1;0', '0;0;1'][k];
-        return `<text x="330" y="${r1(y + 4)}" opacity="${k === 0 ? 1 : 0}">${v}%<animate attributeName="opacity" values="${vis}" keyTimes="0;0.33;0.66" calcMode="discrete" dur="0.9s" begin="${begin}s" fill="freeze"/></text>`;
+        return `<text x="332" y="${r1(y + 4.3)}" opacity="${k === 0 ? 1 : 0}">${v}%<animate attributeName="opacity" values="${vis}" keyTimes="0;0.33;0.66" calcMode="discrete" dur="0.9s" begin="${begin}s" fill="freeze"/></text>`;
       })
       .join('')}</g>`;
   const rows = LANGS.map(([name, pct, color], i) => {
-    const y = 84 + i * 17.5, bx = 128, bw = 150, fw = (bw * pct) / max, begin = r3(0.4 + i * 0.12);
+    const y = 51 + i * 24, bx = 132, bw = 146, fw = (bw * pct) / max, begin = r3(0.4 + i * 0.12);
     const mid = (pct * 0.4).toFixed(1), mid2 = (pct * 0.8).toFixed(1);
     return `<polygon points="28,${r1(y - 4)} 32,${r1(y)} 28,${r1(y + 4)} 24,${r1(y)}" fill="${color}"/>
-<text x="40" y="${r1(y + 4)}" font-family="${MONO}" font-size="11" font-weight="700" fill="#f3dcc0">${name}</text>
-<rect x="${bx}" y="${r1(y - 3)}" width="${bw}" height="6" fill="#2a160a"/>
-<rect x="${bx}" y="${r1(y - 3)}" width="0" height="6" fill="${color}"><animate attributeName="width" values="0;${r1(fw)}" dur="1s" begin="${begin}s" fill="freeze" calcMode="spline" keySplines="0.2 0.8 0.2 1"/></rect>
-<rect x="${bx}" y="${r1(y - 3)}" width="0" height="2" fill="#fff" opacity="0.35"><animate attributeName="width" values="0;${r1(fw)}" dur="1s" begin="${begin}s" fill="freeze" calcMode="spline" keySplines="0.2 0.8 0.2 1"/></rect>
+<text x="42" y="${r1(y + 4.3)}" font-family="${MONO}" font-size="12.5" font-weight="700" fill="#f3dcc0">${name}</text>
+<rect x="${bx}" y="${r1(y - 3.5)}" width="${bw}" height="7" fill="#2a160a"/>
+<rect x="${bx}" y="${r1(y - 3.5)}" width="0" height="7" fill="${color}"><animate attributeName="width" values="0;${r1(fw)}" dur="1s" begin="${begin}s" fill="freeze" calcMode="spline" keySplines="0.2 0.8 0.2 1"/></rect>
+<rect x="${bx}" y="${r1(y - 3.5)}" width="0" height="2" fill="#fff" opacity="0.35"><animate attributeName="width" values="0;${r1(fw)}" dur="1s" begin="${begin}s" fill="freeze" calcMode="spline" keySplines="0.2 0.8 0.2 1"/></rect>
 ${readout(y, begin, [mid, mid2, pct.toFixed(1)])}`;
   });
   // donut: one arc per language, drawn in sequence
@@ -116,16 +126,15 @@ ${readout(y, begin, [mid, mid2, pct.toFixed(1)])}`;
     const begin = r3(0.5 + i * 0.16);
     return `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${color}" stroke-width="12" stroke-dasharray="${dash}" stroke-dashoffset="${off}" transform="rotate(-90 ${cx} ${cy})" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.35s" begin="${begin}s" fill="freeze"/></circle>`;
   });
+  const gs = 30;
   const body = `<defs>${defs}</defs>
 ${back}
-<text x="22" y="62" font-family="${SANS}" font-size="21" font-weight="800" fill="#fff2df">Top languages</text>
 ${rows.join('\n')}
 <circle cx="${cx}" cy="${cy}" r="${R + 13}" fill="none" stroke="${HUD.border}" stroke-dasharray="2 5"><animateTransform attributeName="transform" type="rotate" from="360 ${cx} ${cy}" to="0 ${cx} ${cy}" dur="34s" repeatCount="indefinite"/></circle>
 <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#2a160a" stroke-width="12"/>
 ${arcs.join('\n')}
 <circle cx="${cx}" cy="${cy}" r="${R - 9}" fill="#0c0603"/>
-${seg7Counter(ramp(TYPED_REPOS), rampTimes(), { x: cx - 17, y: cy - 16, h: 24, digits: 2, gap: 5, dur: 1.3, begin: 0.5 })}
-<text x="${cx}" y="${cy + 22}" font-family="${MONO}" font-size="8" font-weight="800" letter-spacing="2" fill="${HUD.label}" text-anchor="middle">REPOS</text>
+${glyph('code', cx - gs / 2, cy - gs / 2, gs, HUD.warm)}
 ${panelFront(p, g)}`;
   return doc(W, H, `Top languages by repository count: ${LANGS.map(([n, v]) => `${n} ${v.toFixed(1)}%`).join(', ')}`, body);
 }

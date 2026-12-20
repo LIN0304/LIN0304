@@ -184,8 +184,7 @@ export function chromeFrame(id, { w, h, x = 10, y = 8, title, code }) {
   const cx = x + g.w / 2;
   const rx = x + g.w - 24;
   return `${panelBack(id, g, { bg: `url(#${id}-bg)`, code })}
-<text x="${cx}" y="${y + 22}" font-family="${MONO}" font-size="11.5" font-weight="700" fill="${HUD.title}" text-anchor="middle">${esc(title)}</text>
-<circle cx="${rx}" cy="${y + 18}" r="3" fill="${C.glow}"><animate attributeName="opacity" values="0.5;1;0.5" dur="2.4s" repeatCount="indefinite"/></circle>
+${title ? `<text x="${cx}" y="${y + 22}" font-family="${MONO}" font-size="11.5" font-weight="700" fill="${HUD.title}" text-anchor="middle">${esc(title)}</text>\n` : ''}<circle cx="${rx}" cy="${y + 18}" r="3" fill="${C.glow}"><animate attributeName="opacity" values="0.5;1;0.5" dur="2.4s" repeatCount="indefinite"/></circle>
 <circle cx="${rx}" cy="${y + 18}" r="4" fill="none" stroke="${C.glow}" stroke-width="1"><animate attributeName="r" values="4;10" dur="2.4s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values="0.7;0" dur="2.4s" repeatCount="indefinite"/></circle>`;
 }
 
@@ -234,8 +233,8 @@ export function axisGizmo({ cx, cy, len = 26, frames, dur, label = 'ORIENT' }) {
   ];
   const parts = [
     `<circle cx="${cx}" cy="${cy}" r="${len + 8}" fill="none" stroke="${C.rule}" stroke-width="1" opacity="0.6"/>`,
-    `<text x="${cx}" y="${cy + len + 24}" font-family="${MONO}" font-size="8.5" fill="${C.dim}" text-anchor="middle" letter-spacing="1.4">${esc(label)}</text>`,
   ];
+  if (label) parts.push(`<text x="${cx}" y="${cy + len + 24}" font-family="${MONO}" font-size="8.5" fill="${C.dim}" text-anchor="middle" letter-spacing="1.4">${esc(label)}</text>`);
   for (const ax of axes) {
     const xs = [], ys = [], os = [], tx = [], ty = [];
     for (const M of frames) {

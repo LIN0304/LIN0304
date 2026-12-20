@@ -242,23 +242,19 @@ export function buildGeometryBay() {
 <ellipse cx="${cx}" cy="${cy + 112}" rx="${num(rx * 0.58)}" ry="${num(rx * 0.075)}" fill="none" stroke="${C.rule}" stroke-width="1" opacity="0.5"/>
 <ellipse cx="${cx}" cy="${cy + 112}" rx="${num(rx * 0.75)}" ry="${num(rx * 0.1)}" fill="url(#${ID}-pool)"><animate attributeName="opacity" values="0.5;0.9;0.5" dur="4.5s" repeatCount="indefinite"/></ellipse>`;
 
-  const bayLabel = ({ cx, cy }, tag, name, spec) =>
-    `<text x="${cx}" y="${cy + 128}" font-family="${MONO}" font-size="10" font-weight="700" fill="${C.label}" text-anchor="middle" letter-spacing="2">${esc(tag)}</text>
-<text x="${cx}" y="${cy + 144}" font-family="${MONO}" font-size="10.5" font-weight="600" fill="${C.hot}" text-anchor="middle">${esc(name)}</text>
-<text x="${cx}" y="${cy + 158}" font-family="${MONO}" font-size="9" fill="${C.dim}" text-anchor="middle">${esc(spec)}</text>`;
+  const bayLabel = ({ cx, cy }, name) =>
+    `<text x="${cx}" y="${cy + 140}" font-family="${MONO}" font-size="12" font-weight="700" fill="${C.hot}" text-anchor="middle" letter-spacing="2.4">${esc(name)}</text>`;
 
   const body = `<defs>
 ${chromeDefs(ID, { glowStd: 2.2 })}
 <radialGradient id="${ID}-pool" cx="0.5" cy="0.5" r="0.5"><stop offset="0%" stop-color="${C.line}" stop-opacity="0.34"/><stop offset="100%" stop-color="${C.line}" stop-opacity="0"/></radialGradient>
 ${chromeClip(ID, { w: W, h: H })}
 </defs>
-${chromeFrame(ID, { w: W, h: H, code: '09', title: 'geometry-bay --render 4d,solid,knot · pure-smil 3d — no js, no css' })}
+${chromeFrame(ID, { w: W, h: H })}
 <g clip-path="url(#${ID}-clip)">
 ${twinkles(70430, 12, { x: 24, y: 52, w: 932, h: 290 })}
 <line x1="338" y1="52" x2="338" y2="330" stroke="${C.rule}" stroke-width="1" stroke-dasharray="2 5" opacity="0.6"/>
 <line x1="642" y1="52" x2="642" y2="330" stroke="${C.rule}" stroke-width="1" stroke-dasharray="2 5" opacity="0.6"/>
-<text x="26" y="62" font-family="${MONO}" font-size="9.5" fill="${C.dim}">renderer: svg+smil · objects: 3 · faces: 20 culled/frame · edges: 42 · keyframes: ${K}/loop</text>
-<rect x="588" y="54" width="5" height="9" fill="${C.glow}"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="1.1s" repeatCount="indefinite"/></rect>
 
 ${pedestal(BAYS[0], 96)}
 ${pedestal(BAYS[1], 96)}
@@ -268,11 +264,11 @@ ${pedestal(BAYS[2], 96)}
 <g>${icosphere(BAYS[1])}</g>
 <g>${torusKnot(BAYS[2])}</g>
 
-${bayLabel(BAYS[0], 'BAY 01', 'tesseract · 4-cube', '16 v · 32 e · rot xw+zw')}
-${bayLabel(BAYS[1], 'BAY 02', 'icosphere · solid', '20 f · backface cull · lambert')}
-${bayLabel(BAYS[2], 'BAY 03', 'torus knot (2,3)', '60 samples · 10 depth bands')}
+${bayLabel(BAYS[0], 'TESSERACT')}
+${bayLabel(BAYS[1], 'ICOSAHEDRON')}
+${bayLabel(BAYS[2], 'TORUS KNOT')}
 
-${axisGizmo({ cx: 906, cy: 88, len: 20, frames: gizmoFrames, dur: DUR, label: 'WORLD' })}
+${axisGizmo({ cx: 906, cy: 88, len: 20, frames: gizmoFrames, dur: DUR, label: '' })}
 ${scanBand(ID, { w: W, h: H, dur: '9s' })}
 </g>
 ${chromeOverlay(ID, { w: W, h: H })}`;

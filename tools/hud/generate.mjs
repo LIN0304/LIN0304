@@ -12,13 +12,14 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { buildHero, buildHeroMobile } from './hero.mjs';
-import { buildTicker, buildDivider, buildCollider, buildFooter } from './strips.mjs';
+import { buildDivider, buildCollider, buildFooter } from './strips.mjs';
 import { buildTitles } from './deck.mjs';
 import { buildBento, buildBentoMobile, buildStack, buildStackMobile, buildFlow, buildFlowMobile } from './showcase.mjs';
 import { buildStats, buildLangs, buildChips } from './cards.mjs';
 import { buildTerminal } from './terminal.mjs';
 import { buildLoop, buildLoopMobile } from './loop.mjs';
 import { buildUnibench } from './unibench.mjs';
+import { buildControl } from './control.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const argValue = (name) => {
@@ -31,7 +32,6 @@ const only = argValue('--only');
 export const TARGETS = [
   { key: 'hero', file: 'hero-banner.svg', build: buildHero },
   { key: 'hero', file: 'hero-banner-mobile.svg', build: buildHeroMobile },
-  { key: 'ticker', file: 'ascii-ticker.svg', build: buildTicker },
   { key: 'divider', file: 'divider-signal.svg', build: buildDivider },
   { key: 'titles', build: buildTitles },
   { key: 'bento', file: 'bento-capabilities.svg', build: buildBento },
@@ -49,6 +49,7 @@ export const TARGETS = [
   { key: 'loop', file: 'agent-loop.svg', build: buildLoop },
   { key: 'loop', file: 'agent-loop-mobile.svg', build: buildLoopMobile },
   { key: 'unibench', file: 'unibench-matrix.svg', build: buildUnibench },
+  { key: 'control', file: 'mission-control.svg', build: buildControl },
 ];
 
 mkdirSync(ASSETS, { recursive: true });

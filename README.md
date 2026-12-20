@@ -26,8 +26,8 @@ JSON-LD:
 
 <a href="https://github.com/LIN0304">
   <picture>
-    <source media="(max-width: 520px)" srcset="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/hero-banner-mobile.svg?v=20261217">
-    <img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/hero-banner.svg?v=20261217" width="100%" alt="Ray Lin — Agentic Systems Engineer. Building the infrastructure that lets frontier models execute complex tasks reliably. AI agent infrastructure, LLM orchestration, agent harnesses, benchmark-driven evals, UniBench. Taipei, Taiwan." />
+    <source media="(max-width: 520px)" srcset="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/hero-banner-mobile.svg?v=20261220">
+    <img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/hero-banner.svg?v=20261220" width="100%" alt="Ray Lin — Agentic Systems Engineer. Building UniBench — the right model for every task. Open to collaboration, Taipei. An ASCII-block wordmark beside a radar and a micro-atom reactor." />
   </picture>
 </a>
 
@@ -44,8 +44,6 @@ JSON-LD:
   <img alt="Profile views" src="https://komarev.com/ghpvc/?username=LIN0304&style=flat-square&color=ff7a1a&label=views" />
 </p>
 
-<img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/ascii-ticker.svg?v=20261217" width="100%" alt="Scrolling ticker: agent skills · agent harnesses · loop engineering · model orchestration · benchmark-driven evals · traces over vibes · memory by design · failure recovery · tool use on demand · hitl gates · unibench routing" />
-
 <p align="center">
   <sub><a href="#mission">Mission</a> &nbsp;·&nbsp; <a href="#runtime">Runtime</a> &nbsp;·&nbsp; <a href="#unibench">UniBench</a> &nbsp;·&nbsp; <a href="#stack">Stack</a> &nbsp;·&nbsp; <a href="#control">Control</a> &nbsp;·&nbsp; <a href="#contact">Contact</a> &nbsp;·&nbsp; <a href="#telemetry">Telemetry</a> &nbsp;·&nbsp; <a href="#reactor">Lab</a> &nbsp;·&nbsp; <a href="#agents">Agents</a></sub>
 </p>
@@ -58,7 +56,7 @@ JSON-LD:
 </a>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/terminal-boot.svg?v=20261217" width="100%" alt="Animated terminal session: whoami returns agentic systems engineer; unibench routes a task from benchmark data; an agent loop plans, executes, critiques, verifies and ships with all gates green." />
+  <img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/terminal-boot.svg?v=20261220" width="100%" alt="Animated terminal session: whoami returns agentic systems engineer · taipei; unibench routes a monorepo refactor to the coding agent at 0.93; an agent loop lights plan, exec, critic and verify — the critic flags once, turns green on retry — then ships." />
 </p>
 
 <a id="mission" href="#mission">
@@ -81,8 +79,8 @@ JSON-LD:
 </a>
 
 <picture>
-  <source media="(max-width: 520px)" srcset="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/agent-loop-mobile.svg?v=20261217">
-  <img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/agent-loop.svg?v=20261217" width="100%" alt="Animated diagram of the agent execution loop: a task flows through planner, benchmark-aware router across OpenAI and Claude models, executor with tools, critic, and verifier, then ships — with feedback loops back to the planner and a support rail of memory, evals, tools, traces and human-in-the-loop control." />
+  <source media="(max-width: 520px)" srcset="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/agent-loop-mobile.svg?v=20261220">
+  <img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/agent-loop.svg?v=20261220" width="100%" alt="Animated agent loop: a task flows through planner, a benchmark-aware router that draws on OpenAI and Claude models, executor, critic and verifier, then ships — with a retry loop back to the planner." />
 </picture>
 
 <a id="unibench" href="#unibench">
@@ -93,7 +91,7 @@ JSON-LD:
 </a>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/unibench-matrix.svg?v=20261217" width="100%" alt="Animated UniBench capability matrix: coding, reasoning, agentic and long-context bars fill from benchmark data (swe-bench, lcb, gpqa, arc, tau-bench, terminal, ruler, longbench), then live route() calls assign tasks — coding-agent 0.93, research-agent 0.91, codex-agent 0.89 — via argmax(capability − λ·cost − μ·latency)." />
+  <img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/unibench-matrix.svg?v=20261220" width="100%" alt="Animated UniBench capability matrix: a radar and segmented bars fill from benchmark data — coding 14, reasoning 12, agentic 15, long-context 13 out of 20." />
 </p>
 
 <picture>
@@ -121,7 +119,7 @@ JSON-LD:
 </a>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/mission-control.svg?v=20261217" width="100%" alt="Animated mission-control panel: planner, executor, critic and verifier agents run with live spinners, progress bars and status flags; a task token travels the plan → exec → crit → vrfy → ship pipeline with a feedback loop; a task-queue equalizer pulses and an event log streams routing, test, review and ship events." />
+  <img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/mission-control.svg?v=20261220" width="100%" alt="Animated mission control: planner, executor, critic and verifier charge their rails and land green, beside a trace waterfall of one run — plan, route, execute, a critic flag, a retry, verify, ship." />
 </p>
 
 <a id="contact" href="#contact">
@@ -151,8 +149,8 @@ JSON-LD:
 </a>
 
 <p>
-  <img width="49%" alt="Ray's GitHub stats: 102 public repos, 24 stars earned, 6 gists, 11 followers, 18 following, member since Aug 2020" src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/github-stats.svg?v=20261217" />
-  <img width="49%" alt="Top languages by repository count: Python 36.2%, JavaScript 18.8%, HTML 18.8%, TypeScript 13.0%, Solidity 2.9%, other 10.3%" src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/top-languages.svg?v=20261217" />
+  <img width="49%" alt="GitHub stats: 102 public repos, 11 followers, 18 following, 24 stars" src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/github-stats.svg?v=20261220" />
+  <img width="49%" alt="Top languages by repository count: Python 36.2%, JavaScript 18.8%, HTML 18.8%, TypeScript 13.0%, Solidity 2.9%, other 10.3%" src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/top-languages.svg?v=20261220" />
 </p>
 
 <p>
@@ -185,7 +183,7 @@ Token telemetry for the whole agent fleet — daily-volume peak trace, a particl
 
 <img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/divider-signal.svg?v=20261217" width="100%" alt="" />
 
-<img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/particle-collider.svg?v=20261217" width="100%" alt="Particle collider animation: counter-propagating particle beams race down a beamline through blinking accelerator gates and collide at the center in a flash of shockwave rings and fragment particles — pure SVG SMIL, no JavaScript" />
+<img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/particle-collider.svg?v=20261220" width="100%" alt="Particle collider animation: counter-propagating particle beams race down a beamline through blinking accelerator gates and collide at the center in a flash of shockwave rings and fragment particles — pure SVG SMIL, no JavaScript" />
 
 <a id="reactor" href="#reactor">
   <picture>
@@ -195,7 +193,7 @@ Token telemetry for the whole agent fleet — daily-volume peak trace, a particl
 </a>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/atom-core.svg?v=20261217" width="100%" alt="Animated 3D atom reactor core in pure SVG SMIL: the atom tumbles on two axes while three electron shells are recomputed per keyframe from a rotation matrix, each orbit split into near and far halves so the rings pass in front of and behind a nucleus of thirteen orbiting nucleons; electrons grow and brighten as they swing toward the camera, photons vent from the core, a perspective floor grid rushes past and live telemetry reports core temperature, tumble rate, shell occupancy and depth-sort load — Ray Lin, agentic systems engineer, AI agent infrastructure, Taipei" />
+  <img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/atom-core.svg?v=20261220" width="100%" alt="Animated 3D atom reactor core in pure SVG SMIL: the atom tumbles on two axes while three electron shells are recomputed per keyframe from a rotation matrix, each orbit split into near and far halves so the rings pass in front of and behind a nucleus of thirteen orbiting nucleons; electrons grow and brighten as they swing toward the camera, photons vent from the core and a perspective floor grid rushes past — Ray Lin, agentic systems engineer, AI agent infrastructure, Taipei" />
 </p>
 
 <a id="geometry" href="#geometry">
@@ -206,7 +204,7 @@ Token telemetry for the whole agent fleet — daily-volume peak trace, a particl
 </a>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/wireframe-geometry.svg?v=20261217" width="100%" alt="Animated 3D geometry rendered in pure SVG SMIL: a tesseract rotating through the xw and zw planes and projected from four dimensions down to two, a solid icosahedron whose twenty faces are backface-culled and Lambert-shaded every frame, and a (2,3) torus knot drawn as depth-cued polyline bands with packets running the loop — no JavaScript, no CSS, 32-keyframe rotation loops" />
+  <img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/wireframe-geometry.svg?v=20261220" width="100%" alt="Animated 3D geometry rendered in pure SVG SMIL: a tesseract rotating through the xw and zw planes and projected from four dimensions down to two, a solid icosahedron whose twenty faces are backface-culled and Lambert-shaded every frame, and a (2,3) torus knot drawn as depth-cued polyline bands with packets running the loop — no JavaScript, no CSS, 32-keyframe rotation loops" />
 </p>
 
 <a id="ascii" href="#ascii">
@@ -217,7 +215,7 @@ Token telemetry for the whole agent fleet — daily-volume peak trace, a particl
 </a>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/ascii-3d.svg?v=20261217" width="100%" alt="Animated 3D ASCII art in pure SVG SMIL: a spinning torus rendered as ASCII — every frame z-buffered and Lambert-shaded on a 36 by 18 character grid, quantised to a luminance ramp and flipped at 11 frames per second — beside a HUD with the ramp legend, buffer stats and a block-glyph equaliser, and a rotating sphere of 56 characters on a Fibonacci lattice scaled and brightened by depth" />
+  <img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/ascii-3d.svg?v=20261220" width="100%" alt="Animated 3D ASCII art in pure SVG SMIL: a spinning torus rendered as ASCII — every frame z-buffered and Lambert-shaded on a 36 by 18 character grid, quantised to a luminance ramp and flipped at 11 frames per second — beside a rotating sphere of 56 characters on a Fibonacci lattice scaled and brightened by depth" />
 </p>
 
 <a id="agents" href="#agents">
@@ -304,11 +302,11 @@ task ──▶ PLANNER ──▶ ROUTER ──▶ EXECUTOR ──▶ CRITIC ─�
 **Fleet report**
 
 ```text
-⠸ planner-01   [██████░░░░]  62%  PLAN      ⠼ critic-02     [████████░░]  81%  SCAN
-⠴ executor-04  [███████░░░]  74%  EXEC      ⠧ verifier-01   [███░░░░░░░]  31%  GATE
-
-plan ──▸ exec ──▸ crit ──▸ vrfy ──▸ ship        queue: 07 · p50 3.2m · sla green
-  ◂───────────── feedback ─────────────┘        iter 05 · Δ cost −18% · conv 0.97
+planner   ██████████  ✓      plan  ██████
+executor  ██████████  ✓      route       ████
+critic    ██████████  ✓      exec            ███████████    ██████ ↻
+verifier  ██████████  ✓      crit                      █████✕     ███
+                             vrfy                                    █████ ✓ ship
 ```
 
 **Reactor core.** Every loop needs a power plant. This one is a hand-built **3D atom**: the whole thing tumbles on two axes, so every orbital plane is re-derived from a rotation matrix each keyframe. Each shell is split into its near and far half and the halves are drawn on opposite sides of the nucleus — the rings really do pass **behind** the core and swing back in front of it. Electrons grow and brighten as they come at you, thirteen nucleons orbit inside the core, and the deck grid rushes past underneath. **Pure SVG SMIL**, no JavaScript, no CSS — the same discipline I bring to agent infrastructure: observable, bounded, always on.
@@ -357,5 +355,5 @@ Panels 08–10 and the banner's micro-reactor come out of <a href="tools/svg-3d"
 <img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/divider-signal.svg?v=20261217" width="100%" alt="" />
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/footer-eof.svg?v=20261217" width="100%" alt="└──▶ EOF · transmission ends — the loop continues" />
+  <img src="https://raw.githubusercontent.com/LIN0304/LIN0304/main/assets/footer-eof.svg?v=20261220" width="100%" alt="EOF — end of profile, over a running heartbeat trace" />
 </p>

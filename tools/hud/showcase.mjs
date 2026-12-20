@@ -9,7 +9,9 @@ import { DISPLAY, TEXT, INK, svgDoc, reveal, card, liveDot } from './deck.mjs';
 
 // ------------------------------------------------------------ line icons --
 // Drawn for this profile on a 24-unit grid, stroked at render time.
-const GLYPH = {
+export const GLYPH = {
+  plan: () => `<rect x="5" y="3.5" width="14" height="17" rx="2.4"/><path d="M8.8 9h6.4M8.8 12.8h6.4M8.8 16.6h3.6"/>`,
+  verify: () => `<path d="M12 3.3 19 6v5.6c0 4.2-2.9 7.5-7 8.9-4.1-1.4-7-4.7-7-8.9V6z"/><path d="M8.7 12.1l2.3 2.3 4.3-4.5"/>`,
   skills: (c) => `<rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8" fill="${c}" fill-opacity="0.35"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/>`,
   harness: () => `<rect x="3.5" y="4.5" width="17" height="15" rx="2.6"/><path d="M3.5 9h17M8.5 9v10.5"/>`,
   loop: () => `<g><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.8 3.8v3.6h-3.6"/><animateTransform attributeName="transform" type="rotate" values="0 12 12;360 12 12" dur="7s" repeatCount="indefinite"/></g>`,
@@ -24,7 +26,7 @@ const GLYPH = {
   human: () => `<circle cx="12" cy="7.5" r="3.2"/><path d="M5 20c.8-3.6 3.6-5.8 7-5.8s6.2 2.2 7 5.8"/>`,
 };
 
-const glyph = (key, x, y, size, color) =>
+export const glyph = (key, x, y, size, color) =>
   `<g transform="translate(${r1(x)} ${r1(y)}) scale(${r3(size / 24)})" fill="none" stroke="${color}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${GLYPH[key](color)}</g>`;
 
 // ---------------------------------------------------------------- bento --

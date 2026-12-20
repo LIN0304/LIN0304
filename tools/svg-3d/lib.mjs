@@ -6,6 +6,8 @@
 // real 3D (perspective, depth sorting, occlusion) possible inside a static
 // <img> on a GitHub README.
 
+import { HUD, notch, panelDefs, panelClip, panelBack, panelFront } from '../hud/hud.mjs';
+
 export const MONO =
   "ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace";
 
@@ -159,35 +161,38 @@ export function gateAnim(flags, dur) {
 
 // ------------------------------------------------------------------- chrome --
 /**
- * The shared terminal-window chrome every asset in this profile wears:
- * rounded frame, title bar with traffic lights, live pulse, scanline overlay.
+ * The shared panel chrome every asset in this profile wears. The design
+ * system lives in tools/hud: notched frame, sector header with status
+ * diamonds, and the loop-circuit comet that runs the frame's perimeter.
  */
+const frameGeom = ({ w, h, x = 10, y = 8 }) => notch(x, y, w - x * 2, h - y * 2);
+
+/** Content clip that follows the notched outline. */
+export const chromeClip = (id, box) => panelClip(id, frameGeom(box));
+
 export function chromeDefs(id, { glowStd = 2.5 } = {}) {
   return `<linearGradient id="${id}-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.bgTop}"/><stop offset="1" stop-color="${C.bgBottom}"/></linearGradient>
 <linearGradient id="${id}-top" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="${C.line}" stop-opacity="0"/><stop offset="0.5" stop-color="${C.line}" stop-opacity="0.8"/><stop offset="1" stop-color="${C.line}" stop-opacity="0"/></linearGradient>
 <linearGradient id="${id}-band" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.line}" stop-opacity="0"/><stop offset="0.5" stop-color="${C.line}" stop-opacity="0.06"/><stop offset="1" stop-color="${C.line}" stop-opacity="0"/></linearGradient>
 <pattern id="${id}-scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="2" fill="#000000" fill-opacity="0.07"/><rect y="2" width="4" height="2" fill="#ffffff" fill-opacity="0.012"/></pattern>
-<filter id="${id}-glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="${glowStd}" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
+<filter id="${id}-glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="${glowStd}" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+${panelDefs(id)}`;
 }
 
-export function chromeFrame(id, { w, h, x = 10, y = 8, title }) {
-  const iw = w - x * 2;
-  const ih = h - y * 2;
-  const cx = x + iw / 2;
-  return `<rect x="${x}" y="${y}" width="${iw}" height="${ih}" rx="12" fill="url(#${id}-bg)" stroke="${C.border}" stroke-width="1.5"/>
-<rect x="${x}" y="${y}" width="${iw}" height="36" rx="12" fill="${C.chrome}"/>
-<rect x="${x}" y="${y + 24}" width="${iw}" height="12" fill="${C.chrome}"/>
-<rect x="${x + 1}" y="${y}" width="${iw - 2}" height="2" fill="url(#${id}-top)"/>
-<circle cx="${x + 24}" cy="${y + 18}" r="5.5" fill="#ff5f56"/>
-<circle cx="${x + 44}" cy="${y + 18}" r="5.5" fill="#ffbd2e"/>
-<circle cx="${x + 64}" cy="${y + 18}" r="5.5" fill="#27c93f"/>
-<text x="${cx}" y="${y + 22}" font-family="${MONO}" font-size="11.5" font-weight="700" fill="${C.title}" text-anchor="middle">${esc(title)}</text>
-<circle cx="${x + iw - 24}" cy="${y + 18}" r="3" fill="${C.glow}"><animate attributeName="opacity" values="0.5;1;0.5" dur="2.4s" repeatCount="indefinite"/></circle>
-<circle cx="${x + iw - 24}" cy="${y + 18}" r="4" fill="none" stroke="${C.glow}" stroke-width="1"><animate attributeName="r" values="4;10" dur="2.4s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values="0.7;0" dur="2.4s" repeatCount="indefinite"/></circle>`;
+export function chromeFrame(id, { w, h, x = 10, y = 8, title, code }) {
+  const g = frameGeom({ w, h, x, y });
+  const cx = x + g.w / 2;
+  const rx = x + g.w - 24;
+  return `${panelBack(id, g, { bg: `url(#${id}-bg)`, code })}
+${title ? `<text x="${cx}" y="${y + 22}" font-family="${MONO}" font-size="11.5" font-weight="700" fill="${HUD.title}" text-anchor="middle">${esc(title)}</text>\n` : ''}<circle cx="${rx}" cy="${y + 18}" r="3" fill="${C.glow}"><animate attributeName="opacity" values="0.5;1;0.5" dur="2.4s" repeatCount="indefinite"/></circle>
+<circle cx="${rx}" cy="${y + 18}" r="4" fill="none" stroke="${C.glow}" stroke-width="1"><animate attributeName="r" values="4;10" dur="2.4s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values="0.7;0" dur="2.4s" repeatCount="indefinite"/></circle>`;
 }
 
-export const chromeOverlay = (id, { w, h, x = 10, y = 8 }) =>
-  `<rect x="${x}" y="${y}" width="${w - x * 2}" height="${h - y * 2}" rx="12" fill="url(#${id}-scan)" clip-path="url(#${id}-clip)" pointer-events="none"/>`;
+export const chromeOverlay = (id, box) => {
+  const g = frameGeom(box);
+  return `<path d="${g.d}" fill="url(#${id}-scan)" pointer-events="none"/>
+${panelFront(id, g)}`;
+};
 
 /** Slow vertical sweep, drawn last inside the clip. */
 export const scanBand = (id, { w, h, x = 11, y = 8, dur = '8s' }) =>
@@ -228,8 +233,8 @@ export function axisGizmo({ cx, cy, len = 26, frames, dur, label = 'ORIENT' }) {
   ];
   const parts = [
     `<circle cx="${cx}" cy="${cy}" r="${len + 8}" fill="none" stroke="${C.rule}" stroke-width="1" opacity="0.6"/>`,
-    `<text x="${cx}" y="${cy + len + 24}" font-family="${MONO}" font-size="8.5" fill="${C.dim}" text-anchor="middle" letter-spacing="1.4">${esc(label)}</text>`,
   ];
+  if (label) parts.push(`<text x="${cx}" y="${cy + len + 24}" font-family="${MONO}" font-size="8.5" fill="${C.dim}" text-anchor="middle" letter-spacing="1.4">${esc(label)}</text>`);
   for (const ax of axes) {
     const xs = [], ys = [], os = [], tx = [], ty = [];
     for (const M of frames) {

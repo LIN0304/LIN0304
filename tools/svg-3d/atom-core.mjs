@@ -14,9 +14,9 @@
 // rotate()+scale() transform pairs instead of hundreds of baked polygon points.
 
 import {
-  C, MONO, TAU, num, num2, esc, rng, mul3, apply3, rotX, rotY, rotZ, cross, dot,
-  norm, anim, animDiscrete, animTransform, chromeDefs, chromeFrame, chromeOverlay,
-  scanBand, twinkles, hudLabel, caret, axisGizmo, svgDoc, clamp,
+  C, TAU, num, num2, rng, mul3, apply3, rotX, rotY, rotZ, cross, dot,
+  norm, anim, animDiscrete, animTransform, chromeDefs, chromeClip, chromeFrame, chromeOverlay,
+  scanBand, twinkles, axisGizmo, svgDoc, clamp,
 } from './lib.mjs';
 
 const ID = 'ac';
@@ -268,32 +268,17 @@ export function buildAtomCore() {
     return `<circle r="1.6" fill="${C.pale}"><animateMotion path="M${num(x0)},${num(y0)} L${num(x1)},${num(y1)}" dur="${dur}s" begin="${begin}s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.1 0.8 0.4 1"/><animate attributeName="opacity" values="0;0.95;0" keyTimes="0;0.18;1" dur="${dur}s" begin="${begin}s" repeatCount="indefinite"/></circle>`;
   }).join('');
 
-  // HUD: spectral bars
-  const bars = Array.from({ length: 7 }, (_, i) => {
-    const x = 36 + i * 11;
-    const h0 = 10 + ((i * 5) % 17);
-    const dur = num2(1.9 + (i % 5) * 0.23);
-    const hs = [h0, 8 + ((i * 7) % 23), 26 - ((i * 3) % 15), h0];
-    return `<rect x="${x}" y="${num(120 - h0)}" width="6" height="${h0}" fill="${C.glow}" opacity="${i % 2 ? 0.85 : 1}">${anim('height', hs.map(num), `${dur}s`)}${anim('y', hs.map((h) => num(120 - h)), `${dur}s`)}</rect>`;
-  }).join('');
-
-  const shellRows = SHELLS.map((s, i) => {
-    const filled = '■'.repeat(s.e) + '□'.repeat(4 - s.e);
-    return `<text x="34" y="${212 + i * 20}" font-family="${MONO}" font-size="11" fill="${C.hot}"><tspan fill="${C.label}">${s.name}</tspan>  ${esc(filled)}  ${s.e}e⁻  r=${s.R}</text>`;
-  }).join('\n');
-
   const body = `<defs>
 ${chromeDefs(ID)}
 <radialGradient id="${ID}-core" cx="0.5" cy="0.5" r="0.5"><stop offset="0%" stop-color="${C.line}" stop-opacity="0.36"/><stop offset="55%" stop-color="#ff4d00" stop-opacity="0.11"/><stop offset="100%" stop-color="#ff4d00" stop-opacity="0"/></radialGradient>
 <radialGradient id="${ID}-sphere" cx="0.36" cy="0.32" r="0.72"><stop offset="0%" stop-color="#ffd9a8" stop-opacity="0.9"/><stop offset="45%" stop-color="#ff8a22" stop-opacity="0.55"/><stop offset="100%" stop-color="#7a2c05" stop-opacity="0.85"/></radialGradient>
 <radialGradient id="${ID}-pool" cx="0.5" cy="0.5" r="0.5"><stop offset="0%" stop-color="${C.line}" stop-opacity="0.3"/><stop offset="60%" stop-color="${C.line}" stop-opacity="0.08"/><stop offset="100%" stop-color="${C.line}" stop-opacity="0"/></radialGradient>
 <filter id="${ID}-eglow" x="-160%" y="-160%" width="420%" height="420%"><feGaussianBlur stdDeviation="4.5" result="b1"/><feGaussianBlur stdDeviation="1.6" result="b2"/><feMerge><feMergeNode in="b1"/><feMergeNode in="b2"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-<clipPath id="${ID}-clip"><rect x="10" y="8" width="960" height="424" rx="12"/></clipPath>
-<clipPath id="${ID}-type"><rect x="806" y="286" width="146" height="14"><animate attributeName="width" values="0;146" dur="1.2s" begin="0.6s" fill="freeze"/></rect></clipPath>
+${chromeClip(ID, { w: W, h: H })}
 ${electronDefs}
 ${nucleonDefs}
 </defs>
-${chromeFrame(ID, { w: W, h: H, title: "reactor-core --monitor atom-01 --depth-sort 3d --live · the loop's power plant" })}
+${chromeFrame(ID, { w: W, h: H })}
 <g clip-path="url(#${ID}-clip)">
 ${twinkles(20260729, 16, { x: 24, y: 52, w: 932, h: 360 })}
 ${floorGrid()}
@@ -319,33 +304,7 @@ ${rays}
 ${SHELLS.map((s, i) => orbitArcs(s, tracks[i], 'front')).join('\n')}
 <g>${useLayer(electrons, 'front')}</g>
 
-<!-- HUD -->
-<g font-family="${MONO}">
-${hudLabel(34, 76, 'CORE TEMP')}
-${bars}
-<text x="34" y="140" font-size="9.5" fill="${C.dim}">6.2e8 K · nominal · Δ +0.4%</text>
-${hudLabel(34, 168, 'TUMBLE')}
-<text x="34" y="188" font-size="11.5" font-weight="600" fill="${C.hot}">yaw 2π/16s · pitch ±24°</text>
-${shellRows}
-${caret(150, 264)}
-</g>
-<g font-family="${MONO}" text-anchor="end">
-${hudLabel(946, 84, 'DEPTH SORT', { anchor: 'end' })}
-<text x="946" y="104" font-size="11.5" font-weight="600" fill="${C.hot}">${8 + 13 + 6} nodes · 2 layers/frame</text>
-<text x="946" y="122" font-size="9.5" fill="${C.dim}">near/far split · occlusion on</text>
-${hudLabel(946, 154, 'FIELD INTEGRITY', { anchor: 'end' })}
-<text x="946" y="174" font-size="11.5" font-weight="600" fill="${C.hot}">■■■■□ 82% stable</text>
-${hudLabel(946, 206, 'EMISSION', { anchor: 'end' })}
-<text x="946" y="226" font-size="11.5" font-weight="600" fill="${C.hot}">8 γ/s · vented</text>
-${hudLabel(946, 258, 'RENDER', { anchor: 'end' })}
-<text x="946" y="278" font-size="9.5" fill="${C.dim}">smil keyframes ${KF}/loop · no js</text>
-<g clip-path="url(#${ID}-type)"><text x="946" y="296" font-size="11.5" font-weight="600" fill="${C.hot}">route(energy) → ship</text></g>
-${caret(949, 288, 5, 10, '0.2s')}
-</g>
-<rect x="26" y="286" width="104" height="104" rx="10" fill="#160c06" fill-opacity="0.82" stroke="${C.rule}" stroke-width="1"/>
-${axisGizmo({ cx: 78, cy: 330, len: 26, frames: gizmoFrames, dur: DUR, label: 'ATOM FRAME' })}
-<text x="905" y="352" font-family="${MONO}" font-size="9" fill="${C.dim}" text-anchor="end">loop ${L}s · seamless</text>
-<rect x="912" y="345" width="5" height="8" fill="${C.glow}"><animate attributeName="opacity" values="1;0.2;1" dur="1.6s" repeatCount="indefinite"/></rect>
+${axisGizmo({ cx: 78, cy: 352, len: 24, frames: gizmoFrames, dur: DUR, label: '' })}
 ${scanBand(ID, { w: W, h: H, dur: '8.5s' })}
 </g>
 ${chromeOverlay(ID, { w: W, h: H })}`;
@@ -357,7 +316,7 @@ ${chromeOverlay(ID, { w: W, h: H })}`;
     descId: `${ID}-desc`,
     title: 'Reactor core — 3D depth-sorted atom, pure SVG SMIL',
     desc:
-      'Animated 3D atom reactor core in pure SVG SMIL with no JavaScript and no CSS: the whole atom tumbles on two axes while three electron shells are recomputed per keyframe from a rotation matrix, each orbit split into near and far halves so the rings pass in front of and behind a nucleus built from thirteen orbiting nucleons; electrons grow and brighten as they swing toward the camera, photons vent from the core, a perspective floor grid rushes past and live telemetry reports core temperature, tumble rate, shell occupancy and depth-sort load. Ray Lin, agentic systems engineer, AI agent infrastructure, Taipei.',
+      'Animated 3D atom reactor core in pure SVG SMIL with no JavaScript and no CSS: the whole atom tumbles on two axes while three electron shells are recomputed per keyframe from a rotation matrix, each orbit split into near and far halves so the rings pass in front of and behind a nucleus built from thirteen orbiting nucleons; electrons grow and brighten as they swing toward the camera, photons vent from the core and a perspective floor grid rushes past. Ray Lin, agentic systems engineer, AI agent infrastructure, Taipei.',
     body,
   });
 }

@@ -3,17 +3,17 @@
 //   left    a torus raster: every frame is a real render — z-buffer, surface
 //           normals, Lambert shading — quantised to the ramp ".,-~:;=!*#$@" and
 //           flipped at 11 fps by discrete SMIL opacity gates;
-//   centre  the HUD: live ramp legend, buffer stats, block-glyph equaliser;
 //   right   a glyph sphere: 56 characters placed on a Fibonacci sphere and
 //           moved by interpolated SMIL, each scaled and lit by its own depth.
+// No readouts: the two renders are the whole panel.
 //
 // Rows are emitted as trimmed <tspan>s with an explicit textLength, so columns
 // stay locked to the grid whatever monospace font the reader happens to have.
 
 import {
   C, MONO, TAU, num, num2, esc, mul3, apply3, rotX, rotY, clamp,
-  anim, animDiscrete, chromeDefs, chromeFrame, chromeOverlay, scanBand, twinkles,
-  hudLabel, caret, axisGizmo, svgDoc,
+  anim, animDiscrete, chromeDefs, chromeClip, chromeFrame, chromeOverlay, scanBand, twinkles,
+  axisGizmo, svgDoc,
 } from './lib.mjs';
 
 const ID = 'ax';
@@ -29,7 +29,7 @@ const HOT = 8;                    // ramp index at which a cell counts as "hot"
 const FS = 13;                    // font-size of the raster
 const CW = FS * 0.6;              // monospace advance width
 const LH = 14;                    // line height
-const OX = 34, OY = 84;           // top-left of the raster grid
+const OX = 104, OY = 80;          // top-left of the raster grid
 
 const R1 = 1, R2 = 2, K2 = 5.6;
 const CELL_ASPECT = (FS * 0.6) / LH;      // a character cell is wider than tall in x
@@ -131,7 +131,7 @@ function rasterBay() {
 }
 
 // --------------------------------------------------------- glyph sphere bay --
-const SPHERE_CX = 786, SPHERE_CY = 196, SPHERE_R = 104;
+const SPHERE_CX = 720, SPHERE_CY = 196, SPHERE_R = 104;
 const SPHERE_L = 12;                 // seconds
 const SPHERE_K = 28, SPHERE_KS = 14;
 const GLYPHS = 'AGENTLOOP01EVAL01ROUTE01SHIP01TRACE01MEMORY01GATE01TOOL01';
@@ -193,35 +193,6 @@ function glyphSphere() {
   return out.join('');
 }
 
-// ---------------------------------------------------------------- hud bits --
-/** Block-glyph equaliser: each column flips through ▁▂▃▄▅▆▇█ on its own clock. */
-function equaliser(x, y, cols = 12) {
-  const BLOCKS = ['▁', '▂', '▃', '▄', '▅', '▆', '▇', '█'];
-  const out = [];
-  for (let c = 0; c < cols; c++) {
-    const steps = 6;
-    const dur = `${num2(1.6 + (c % 5) * 0.34)}s`;
-    const seq = Array.from({ length: steps }, (_, i) =>
-      BLOCKS[Math.floor(3.6 + 3.4 * Math.sin((TAU * i) / steps + c * 1.1)) % BLOCKS.length]);
-    seq.forEach((glyph, i) => {
-      const kt = [0, i / steps, (i + 1) / steps].map(num2);
-      const vals = i === 0 ? ['1', '0'] : ['0', '1', '0'];
-      const keyTimes = i === 0 ? ['0', num2(1 / steps)] : kt;
-      out.push(`<text x="${num(x + c * 11)}" y="${y}" font-family="${MONO}" font-size="12" fill="${c % 3 === 0 ? C.glow : C.label}"${i === 0 ? '' : ' opacity="0"'}>${glyph}${animDiscrete('opacity', vals, keyTimes, dur)}</text>`);
-    });
-  }
-  return out.join('');
-}
-
-/** The ramp legend with a highlight box stepping along it. */
-function rampLegend(x, y) {
-  const steps = RAMP.length;
-  const xs = [], dur = `${num2(steps / 6)}s`;
-  for (let i = 0; i < steps; i++) xs.push(num(x + i * 8.4 - 1));
-  return `<text x="${x}" y="${y}" font-family="${MONO}" font-size="14" fill="${C.hot}" letter-spacing="0" xml:space="preserve" textLength="${num(steps * 8.4)}" lengthAdjust="spacingAndGlyphs">${esc(RAMP)}</text>
-<rect x="${xs[0]}" y="${y - 12}" width="10" height="16" fill="none" stroke="${C.glow}" stroke-width="1" opacity="0.8">${animDiscrete('x', xs, xs.map((_, i) => num2(i / steps)), dur)}</rect>`;
-}
-
 // ------------------------------------------------------------------- build --
 export function buildAsciiBay() {
   const gizmoFrames = Array.from({ length: SPHERE_K }, (_, i) => {
@@ -233,46 +204,21 @@ export function buildAsciiBay() {
 ${chromeDefs(ID, { glowStd: 2 })}
 <filter id="${ID}-soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <radialGradient id="${ID}-pool" cx="0.5" cy="0.5" r="0.5"><stop offset="0%" stop-color="${C.line}" stop-opacity="0.22"/><stop offset="100%" stop-color="${C.line}" stop-opacity="0"/></radialGradient>
-<clipPath id="${ID}-clip"><rect x="10" y="8" width="960" height="${H - 16}" rx="12"/></clipPath>
+${chromeClip(ID, { w: W, h: H })}
 </defs>
-${chromeFrame(ID, { w: W, h: H, title: 'ascii-bay --render torus,glyph-sphere · z-buffer + smil · 11 fps · no js' })}
+${chromeFrame(ID, { w: W, h: H })}
 <g clip-path="url(#${ID}-clip)">
 ${twinkles(880304, 10, { x: 24, y: 52, w: 932, h: 340 })}
-<line x1="352" y1="52" x2="352" y2="392" stroke="${C.rule}" stroke-width="1" stroke-dasharray="2 5" opacity="0.6"/>
-<line x1="614" y1="52" x2="614" y2="392" stroke="${C.rule}" stroke-width="1" stroke-dasharray="2 5" opacity="0.6"/>
+<line x1="470" y1="64" x2="470" y2="380" stroke="${C.rule}" stroke-width="1" stroke-dasharray="2 5" opacity="0.6"/>
 
 <!-- bay 01 · z-buffered torus raster -->
-<ellipse cx="192" cy="368" rx="140" ry="16" fill="url(#${ID}-pool)"/>
-<text x="34" y="66" font-family="${MONO}" font-size="9.5" fill="${C.dim}">torus.raster · ${COLS}×${ROWS} cells · z-buffer on · ${FRAMES} frames/loop</text>
+<ellipse cx="${num(OX + (COLS * CW) / 2)}" cy="368" rx="140" ry="16" fill="url(#${ID}-pool)"/>
 <g>${rasterBay()}</g>
-<text x="34" y="382" font-family="${MONO}" font-size="10" font-weight="700" fill="${C.label}" letter-spacing="2">BAY 01 · ASCII RASTER</text>
-<text x="34" y="396" font-family="${MONO}" font-size="9" fill="${C.dim}">lambert shading → ramp quantise → discrete smil flip</text>
-
-<!-- centre · hud -->
-<g font-family="${MONO}">
-${hudLabel(378, 82, 'LUMA RAMP')}
-${rampLegend(378, 108)}
-<text x="378" y="126" font-size="9" fill="${C.dim}">dark → bright · 12 steps</text>
-${hudLabel(378, 160, 'BUFFERS')}
-<text x="378" y="180" font-size="11" font-weight="600" fill="${C.hot}">z-buffer  ${COLS * ROWS} cells</text>
-<text x="378" y="196" font-size="11" font-weight="600" fill="${C.hot}">glyphs    56 nodes</text>
-<text x="378" y="212" font-size="11" font-weight="600" fill="${C.hot}">rate      ${FPS} fps · ${FRAMES}f loop</text>
-${hudLabel(378, 246, 'SIGNAL')}
-${equaliser(378, 274)}
-${hudLabel(378, 308, 'PIPELINE')}
-<text x="378" y="328" font-size="10.5" fill="${C.hot}">shade → quantise → flip</text>
-<text x="378" y="344" font-size="10.5" fill="${C.hot}">rotate → project → scale</text>
-${caret(378, 356, 5, 10, '0.3s')}
-<text x="378" y="396" font-size="9" fill="${C.dim}">no js · no css · pure smil</text>
-</g>
 
 <!-- bay 03 · glyph sphere -->
 <ellipse cx="${SPHERE_CX}" cy="368" rx="140" ry="16" fill="url(#${ID}-pool)"/>
-<text x="946" y="66" font-family="${MONO}" font-size="9.5" fill="${C.dim}" text-anchor="end">glyph.sphere · 56 nodes · fibonacci lattice · depth-scaled</text>
 <circle cx="${SPHERE_CX}" cy="${SPHERE_CY}" r="128" fill="none" stroke="${C.rule}" stroke-width="1" opacity="0.45"/>
 <g>${glyphSphere()}</g>
-<text x="946" y="382" font-family="${MONO}" font-size="10" font-weight="700" fill="${C.label}" letter-spacing="2" text-anchor="end">BAY 02 · GLYPH FIELD</text>
-<text x="946" y="396" font-family="${MONO}" font-size="9" fill="${C.dim}" text-anchor="end">characters carried by interpolated 3d motion</text>
 
 ${axisGizmo({ cx: 926, cy: 118, len: 18, frames: gizmoFrames, dur: `${SPHERE_L}s`, label: '' })}
 ${scanBand(ID, { w: W, h: H, dur: '10s' })}
@@ -286,7 +232,7 @@ ${chromeOverlay(ID, { w: W, h: H })}`;
     descId: `${ID}-desc`,
     title: 'ASCII bay — 3D rendered as text in pure SVG SMIL',
     desc:
-      'Two 3D ASCII renderers animated with no JavaScript and no CSS: on the left a spinning torus rendered as ASCII art — every frame z-buffered and Lambert-shaded on a 38 by 19 character grid, quantised to the ramp from dot to at-sign and flipped at 12 frames per second; in the centre a HUD with the luminance ramp, buffer stats and a block-glyph equaliser; on the right a sphere of 56 characters on a Fibonacci lattice, each glyph scaled and brightened by its own depth as the field rotates. Ray Lin, agentic systems engineer, Taipei.',
+      'Two 3D ASCII renderers animated with no JavaScript and no CSS: on the left a spinning torus rendered as ASCII art — every frame z-buffered and Lambert-shaded on a 36 by 18 character grid, quantised to the ramp from dot to at-sign and flipped at 11 frames per second; on the right a sphere of 56 characters on a Fibonacci lattice, each glyph scaled and brightened by its own depth as the field rotates. Ray Lin, agentic systems engineer, Taipei.',
     body,
   });
 }
